@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><script src="../vendor/pdf-lib.min.js"></script><script src="../vendor/fontkit.umd.min.js"></script></head><body>
+<script type="module">
+import { analyzePage, applyTextEdits } from '../js/pdftext.js';
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const tob64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); };
+window.listBlocks = async (data, pi = 0) => {
+  const d = await PDFLib.PDFDocument.load(b64(data)); const an = analyzePage(d, d.getPages()[pi], { pageIndex: pi });
+  return an.blocks.map(b => ({ id: b.id, text: b.text, font: b.font.cleanName, type: b.font.subtype, size: b.size, lines: b.lines.length, rgb: b.rgb }));
+};
+window.edit = async (data, pi, match, newText, opts = {}) => {
+  const d = await PDFLib.PDFDocument.load(b64(data)); const an = analyzePage(d, d.getPages()[pi], { pageIndex: pi });
+  const b = an.blocks.find(b => b.text.includes(match)); if (!b) return { error: 'no block ' + match, blocks: an.blocks.map(b => b.text) };
+  const rep = await applyTextEdits(d, { [b.id]: { text: typeof newText === 'function' ? newText(b.text) : newText.replace('$&', b.text), ...opts } }, { [pi]: an });
+  return { id: b.id, old: b.text, out: tob64(await d.save()), substituted: rep.substituted };
+};
+window.ready = true;
+</script></body></html>

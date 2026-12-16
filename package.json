@@ -1,0 +1,7 @@
+{
+  "name": "folio-pdf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free, private, in-browser PDF editor and toolkit (static website)",
+  "scripts": { "build": "node site/build.mjs", "start": "node server.js" }
+}

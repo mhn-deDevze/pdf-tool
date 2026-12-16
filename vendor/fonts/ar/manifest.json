@@ -1,0 +1,452 @@
+[
+{
+"file": "Alexandria-300.ttf",
+"family": "Alexandria",
+"weight": 300,
+"style": "sans"
+},
+{
+"file": "Alexandria-400.ttf",
+"family": "Alexandria",
+"weight": 400,
+"style": "sans"
+},
+{
+"file": "Alexandria-500.ttf",
+"family": "Alexandria",
+"weight": 500,
+"style": "sans"
+},
+{
+"file": "Alexandria-600.ttf",
+"family": "Alexandria",
+"weight": 600,
+"style": "sans"
+},
+{
+"file": "Alexandria-700.ttf",
+"family": "Alexandria",
+"weight": 700,
+"style": "sans"
+},
+{
+"file": "Almarai-700.ttf",
+"family": "Almarai",
+"weight": 700,
+"style": "sans"
+},
+{
+"file": "Almarai-300.ttf",
+"family": "Almarai",
+"weight": 300,
+"style": "sans"
+},
+{
+"file": "Almarai-400.ttf",
+"family": "Almarai",
+"weight": 400,
+"style": "sans"
+},
+{
+"file": "Amiri-700.ttf",
+"family": "Amiri",
+"weight": 700,
+"style": "naskh"
+},
+{
+"file": "Amiri-400.ttf",
+"family": "Amiri",
+"weight": 400,
+"style": "naskh"
+},
+{
+"file": "Beiruti-300.ttf",
+"family": "Beiruti",
+"weight": 300,
+"style": "sans"
+},
+{
+"file": "Beiruti-400.ttf",
+"family": "Beiruti",
+"weight": 400,
+"style": "sans"
+},
+{
+"file": "Beiruti-500.ttf",
+"family": "Beiruti",
+"weight": 500,
+"style": "sans"
+},
+{
+"file": "Beiruti-600.ttf",
+"family": "Beiruti",
+"weight": 600,
+"style": "sans"
+},
+{
+"file": "Beiruti-700.ttf",
+"family": "Beiruti",
+"weight": 700,
+"style": "sans"
+},
+{
+"file": "Cairo-300.ttf",
+"family": "Cairo",
+"weight": 300,
+"style": "sans"
+},
+{
+"file": "Cairo-400.ttf",
+"family": "Cairo",
+"weight": 400,
+"style": "sans"
+},
+{
+"file": "Cairo-500.ttf",
+"family": "Cairo",
+"weight": 500,
+"style": "sans"
+},
+{
+"file": "Cairo-600.ttf",
+"family": "Cairo",
+"weight": 600,
+"style": "sans"
+},
+{
+"file": "Cairo-700.ttf",
+"family": "Cairo",
+"weight": 700,
+"style": "sans"
+},
+{
+"file": "Changa-300.ttf",
+"family": "Changa",
+"weight": 300,
+"style": "sans"
+},
+{
+"file": "Changa-400.ttf",
+"family": "Changa",
+"weight": 400,
+"style": "sans"
+},
+{
+"file": "Changa-500.ttf",
+"family": "Changa",
+"weight": 500,
+"style": "sans"
+},
+{
+"file": "Changa-600.ttf",
+"family": "Changa",
+"weight": 600,
+"style": "sans"
+},
+{
+"file": "Changa-700.ttf",
+"family": "Changa",
+"weight": 700,
+"style": "sans"
+},
+{
+"file": "ElMessiri-400.ttf",
+"family": "ElMessiri",
+"weight": 400,
+"style": "naskh"
+},
+{
+"file": "ElMessiri-500.ttf",
+"family": "ElMessiri",
+"weight": 500,
+"style": "naskh"
+},
+{
+"file": "ElMessiri-600.ttf",
+"family": "ElMessiri",
+"weight": 600,
+"style": "naskh"
+},
+{
+"file": "ElMessiri-700.ttf",
+"family": "ElMessiri",
+"weight": 700,
+"style": "naskh"
+},
+{
+"file": "IBMPlexSansArabic-700.ttf",
+"family": "IBMPlexSansArabic",
+"weight": 700,
+"style": "sans"
+},
+{
+"file": "IBMPlexSansArabic-300.ttf",
+"family": "IBMPlexSansArabic",
+"weight": 300,
+"style": "sans"
+},
+{
+"file": "IBMPlexSansArabic-500.ttf",
+"family": "IBMPlexSansArabic",
+"weight": 500,
+"style": "sans"
+},
+{
+"file": "IBMPlexSansArabic-400.ttf",
+"family": "IBMPlexSansArabic",
+"weight": 400,
+"style": "sans"
+},
+{
+"file": "IBMPlexSansArabic-600.ttf",
+"family": "IBMPlexSansArabic",
+"weight": 600,
+"style": "sans"
+},
+{
+"file": "Kufam-400.ttf",
+"family": "Kufam",
+"weight": 400,
+"style": "kufi"
+},
+{
+"file": "Kufam-500.ttf",
+"family": "Kufam",
+"weight": 500,
+"style": "kufi"
+},
+{
+"file": "Kufam-600.ttf",
+"family": "Kufam",
+"weight": 600,
+"style": "kufi"
+},
+{
+"file": "Kufam-700.ttf",
+"family": "Kufam",
+"weight": 700,
+"style": "kufi"
+},
+{
+"file": "Mada-300.ttf",
+"family": "Mada",
+"weight": 300,
+"style": "sans"
+},
+{
+"file": "Mada-400.ttf",
+"family": "Mada",
+"weight": 400,
+"style": "sans"
+},
+{
+"file": "Mada-500.ttf",
+"family": "Mada",
+"weight": 500,
+"style": "sans"
+},
+{
+"file": "Mada-600.ttf",
+"family": "Mada",
+"weight": 600,
+"style": "sans"
+},
+{
+"file": "Mada-700.ttf",
+"family": "Mada",
+"weight": 700,
+"style": "sans"
+},
+{
+"file": "NotoKufiArabic-300.ttf",
+"family": "NotoKufiArabic",
+"weight": 300,
+"style": "kufi"
+},
+{
+"file": "NotoKufiArabic-400.ttf",
+"family": "NotoKufiArabic",
+"weight": 400,
+"style": "kufi"
+},
+{
+"file": "NotoKufiArabic-500.ttf",
+"family": "NotoKufiArabic",
+"weight": 500,
+"style": "kufi"
+},
+{
+"file": "NotoKufiArabic-600.ttf",
+"family": "NotoKufiArabic",
+"weight": 600,
+"style": "kufi"
+},
+{
+"file": "NotoKufiArabic-700.ttf",
+"family": "NotoKufiArabic",
+"weight": 700,
+"style": "kufi"
+},
+{
+"file": "NotoNaskhArabic-400.ttf",
+"family": "NotoNaskhArabic",
+"weight": 400,
+"style": "naskh"
+},
+{
+"file": "NotoNaskhArabic-500.ttf",
+"family": "NotoNaskhArabic",
+"weight": 500,
+"style": "naskh"
+},
+{
+"file": "NotoNaskhArabic-600.ttf",
+"family": "NotoNaskhArabic",
+"weight": 600,
+"style": "naskh"
+},
+{
+"file": "NotoNaskhArabic-700.ttf",
+"family": "NotoNaskhArabic",
+"weight": 700,
+"style": "naskh"
+},
+{
+"file": "NotoSansArabic-300.ttf",
+"family": "NotoSansArabic",
+"weight": 300,
+"style": "sans"
+},
+{
+"file": "NotoSansArabic-400.ttf",
+"family": "NotoSansArabic",
+"weight": 400,
+"style": "sans"
+},
+{
+"file": "NotoSansArabic-500.ttf",
+"family": "NotoSansArabic",
+"weight": 500,
+"style": "sans"
+},
+{
+"file": "NotoSansArabic-600.ttf",
+"family": "NotoSansArabic",
+"weight": 600,
+"style": "sans"
+},
+{
+"file": "NotoSansArabic-700.ttf",
+"family": "NotoSansArabic",
+"weight": 700,
+"style": "sans"
+},
+{
+"file": "ReadexPro-300.ttf",
+"family": "ReadexPro",
+"weight": 300,
+"style": "sans"
+},
+{
+"file": "ReadexPro-400.ttf",
+"family": "ReadexPro",
+"weight": 400,
+"style": "sans"
+},
+{
+"file": "ReadexPro-500.ttf",
+"family": "ReadexPro",
+"weight": 500,
+"style": "sans"
+},
+{
+"file": "ReadexPro-600.ttf",
+"family": "ReadexPro",
+"weight": 600,
+"style": "sans"
+},
+{
+"file": "ReadexPro-700.ttf",
+"family": "ReadexPro",
+"weight": 700,
+"style": "sans"
+},
+{
+"file": "ReemKufi-400.ttf",
+"family": "ReemKufi",
+"weight": 400,
+"style": "kufi"
+},
+{
+"file": "ReemKufi-500.ttf",
+"family": "ReemKufi",
+"weight": 500,
+"style": "kufi"
+},
+{
+"file": "ReemKufi-600.ttf",
+"family": "ReemKufi",
+"weight": 600,
+"style": "kufi"
+},
+{
+"file": "ReemKufi-700.ttf",
+"family": "ReemKufi",
+"weight": 700,
+"style": "kufi"
+},
+{
+"file": "Tajawal-700.ttf",
+"family": "Tajawal",
+"weight": 700,
+"style": "sans"
+},
+{
+"file": "Tajawal-300.ttf",
+"family": "Tajawal",
+"weight": 300,
+"style": "sans"
+},
+{
+"file": "Tajawal-500.ttf",
+"family": "Tajawal",
+"weight": 500,
+"style": "sans"
+},
+{
+"file": "Tajawal-400.ttf",
+"family": "Tajawal",
+"weight": 400,
+"style": "sans"
+},
+{
+"file": "Vazirmatn-300.ttf",
+"family": "Vazirmatn",
+"weight": 300,
+"style": "sans"
+},
+{
+"file": "Vazirmatn-400.ttf",
+"family": "Vazirmatn",
+"weight": 400,
+"style": "sans"
+},
+{
+"file": "Vazirmatn-500.ttf",
+"family": "Vazirmatn",
+"weight": 500,
+"style": "sans"
+},
+{
+"file": "Vazirmatn-600.ttf",
+"family": "Vazirmatn",
+"weight": 600,
+"style": "sans"
+},
+{
+"file": "Vazirmatn-700.ttf",
+"family": "Vazirmatn",
+"weight": 700,
+"style": "sans"
+}
+]

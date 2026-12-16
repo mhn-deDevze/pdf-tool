@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><script src="../vendor/pdf-lib.min.js"></script><script src="../vendor/fontkit.umd.min.js"></script></head><body><script type="module">
+import { analyzePage, applyTextEdits } from '../js/pdftext.js';
+const tob64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); };
+window.dump = async (url, pi) => {
+  const d = await PDFLib.PDFDocument.load(new Uint8Array(await (await fetch(url)).arrayBuffer()));
+  const an = analyzePage(d, d.getPages()[pi], { pageIndex: pi });
+  return an.blocks.map((b, i) => ({ i, id: b.id, text: b.text, rtl: b.rtl, unk: b.unknown, font: b.font.cleanName, em: +b.em.toFixed(2), lines: b.lines.length }));
+};
+window.editMany = async (url, pi, specs) => {
+  const d = await PDFLib.PDFDocument.load(new Uint8Array(await (await fetch(url)).arrayBuffer()));
+  const an = analyzePage(d, d.getPages()[pi], { pageIndex: pi }); const edits = {};
+  for (const sp of specs) { const b = sp.idx != null ? an.blocks[sp.idx] : an.blocks.find(b => b.text.includes(sp.match)); if (!b) return { error: 'no block ' + (sp.match || sp.idx) }; edits[b.id] = { text: sp.text, ...(sp.opts || {}) }; }
+  const rep = await applyTextEdits(d, edits, { [pi]: an });
+  return { out: tob64(await d.save()), substituted: rep.substituted };
+};
+window.ready = true;
+</script></body></html>

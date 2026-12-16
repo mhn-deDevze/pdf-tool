@@ -1,0 +1,1800 @@
+[
+  {
+    "id": "edit",
+    "slug": "edit-pdf",
+    "h1": "Edit PDF text online — free and private",
+    "metaTitle": "Edit PDF Text Online, Free & Private | {{brand}}",
+    "metaDescription": "Click any line in a PDF and retype it. New text uses the document's own font, size and colour, and your file never leaves your browser. Free, no sign-up.",
+    "tagline": "Change the words already in your PDF, not just paste new text on top of them.",
+    "intro": [
+      "Most free PDF editors let you type over a page and hide the old words under a white box. {{brand}} works differently: click an existing line, retype it, and the original glyphs are removed from the file. The replacement is written with the font, size and colour already embedded in the document, and a paragraph you change re-wraps inside its original width.",
+      "The whole editor runs inside your browser tab, so the document is never uploaded anywhere. It handles Arabic and other right-to-left scripts with letters joined properly, and for PDFs whose fonts don't record which letters they contain, such as many utility bills, built-in offline OCR reads the page in Arabic or English so you can start from the real wording."
+    ],
+    "steps": [
+      "Choose a PDF or drop it onto the page. It opens straight away in your browser.",
+      "Choose Edit text and click any line to change it in place, or pick another tool from the toolbar to add text, whiteout, highlight, draw, sign or insert an image.",
+      "Drag a text block to move it; undo and redo are always available.",
+      "Press Save to keep your changes in My Documents on this device, then download the edited PDF."
+    ],
+    "features": [
+      {
+        "title": "Real in-place text editing",
+        "text": "Retyped text replaces the old characters inside the PDF itself. If the embedded font lacks a character you type, only that character uses a close match, and you're told."
+      },
+      {
+        "title": "Arabic and right-to-left support",
+        "text": "Arabic letters are joined correctly, while numbers inside right-to-left sentences keep their left-to-right order."
+      },
+      {
+        "title": "Whiteout that really removes text",
+        "text": "Whiteout also deletes the covered text from the file, so it can't be recovered by copying or searching: a genuine redaction, not a cosmetic patch."
+      },
+      {
+        "title": "A full annotation toolbar",
+        "text": "Add text, highlights, freehand drawing, shapes, arrows, tick marks, date stamps, images, links and real PDF sticky-note comments."
+      }
+    ],
+    "tips": [
+      "Moving a block of text you haven't changed keeps its exact original glyphs, so it looks identical in its new position.",
+      "Scanned pages are pictures of text. OCR gives you editable wording to work from, but check the result against the original before saving, especially names and numbers."
+    ],
+    "faq": [
+      {
+        "q": "Is my PDF uploaded when I edit it?",
+        "a": "No. The file is opened and changed in your own browser, and documents you choose to keep are stored only in this browser on this device."
+      },
+      {
+        "q": "Will the edited text match the rest of the document?",
+        "a": "In most cases, yes, because it uses the PDF's embedded font at the same size and colour. Only characters missing from that font use a close substitute."
+      },
+      {
+        "q": "Can I edit Arabic text?",
+        "a": "Yes, with correct letter joining. If the PDF's fonts don't record which letters they contain, offline OCR gives you usable text to edit."
+      },
+      {
+        "q": "Does whiteout hide the text or delete it?",
+        "a": "It deletes it. The covered text is removed from the PDF's content, not just painted over."
+      },
+      {
+        "q": "Are there documents it can't edit well?",
+        "a": "Yes. Scanned pages have no real text layer, so edits rely on OCR, and complex layouts may not reflow perfectly. Always review the saved file."
+      }
+    ],
+    "related": [
+      "sign",
+      "annotate",
+      "fill"
+    ]
+  },
+  {
+    "id": "sign",
+    "slug": "sign-pdf",
+    "h1": "Sign a PDF online — draw, type or upload your signature",
+    "metaTitle": "Sign PDF Online Free, No Upload | {{brand}}",
+    "metaDescription": "Add your signature to a PDF by drawing, typing or uploading a photo of it. Backgrounds are removed automatically and nothing is uploaded. Free, no account.",
+    "tagline": "Put your signature on a document in under a minute, without printing or scanning anything.",
+    "intro": [
+      "Being asked to \"sign and send back\" a PDF usually means printing it, signing with a pen and scanning it again. {{brand}} cuts that down to a few clicks: draw your signature with a mouse, finger or stylus, type your name in a handwriting-style font, or upload a photo of your signature on paper.",
+      "When you upload a photo, the white paper background is removed automatically so only the ink sits on the page. You can save the signature in this browser and reuse it next time. The PDF itself stays on your device the whole time; it is never sent to our servers or anyone else's."
+    ],
+    "steps": [
+      "Open the PDF you need to sign.",
+      "Create a signature: draw it, type it, or upload an image of your handwritten one.",
+      "Place it on the page, then drag and resize it until it sits on the signature line. Add a date stamp or your initials if the form asks for them.",
+      "Save and download the signed PDF, or keep a copy in My Documents."
+    ],
+    "features": [
+      {
+        "title": "Three ways to create a signature",
+        "text": "Draw freehand, type and pick a style, or upload a picture. Drawing works well with a finger on a phone screen or with a stylus on a tablet."
+      },
+      {
+        "title": "Automatic background removal",
+        "text": "A photo of your signature on white paper is cleaned up so the paper disappears, leaving just the strokes. It sits naturally on coloured or textured pages."
+      },
+      {
+        "title": "Reusable saved signatures",
+        "text": "Saved signatures are kept in your browser's localStorage on this device, so they're ready next time without being stored on any server."
+      },
+      {
+        "title": "Everything else you need for paperwork",
+        "text": "Add the date, tick boxes, type into blank lines or fill form fields in the same session before you download."
+      }
+    ],
+    "tips": [
+      "Use a dark pen on plain white paper and good light if you photograph your signature. The cleaner the photo, the cleaner the result.",
+      "If you use a shared or public computer, clear the browser's site data afterwards so your saved signature isn't left behind.",
+      "Check with the person or organisation receiving the document whether a signature image is acceptable, or whether they need a certificate-based digital signature."
+    ],
+    "faq": [
+      {
+        "q": "Is a signature added this way legally valid?",
+        "a": "It depends on your country and the type of document. Many places accept electronic signatures for everyday agreements, while some documents need a handwritten or certified digital signature, so check if you're unsure."
+      },
+      {
+        "q": "Is this a certificate-based digital signature?",
+        "a": "No. {{brand}} places an image of your signature on the page. It doesn't add a cryptographic certificate that proves who signed or detects later changes."
+      },
+      {
+        "q": "Where is my saved signature stored?",
+        "a": "Only in your browser's local storage on the device you used. It isn't uploaded, and clearing your browser data for this site removes it."
+      },
+      {
+        "q": "Can I sign on my phone?",
+        "a": "Yes. Open the PDF in your mobile browser and draw the signature with your finger, then position it with touch."
+      }
+    ],
+    "related": [
+      "fill",
+      "edit",
+      "flatten"
+    ]
+  },
+  {
+    "id": "fill",
+    "slug": "fill-pdf-form",
+    "h1": "Fill out PDF forms online — fillable or not",
+    "metaTitle": "Fill PDF Forms Online for Free | {{brand}}",
+    "metaDescription": "Complete PDF forms in your browser: type into fillable fields, tick boxes, pick options, or type anywhere on a flat form, then flatten. Nothing uploaded.",
+    "tagline": "Complete application forms, registrations and checklists without a printer.",
+    "intro": [
+      "Some PDF forms come with proper fields you can click into; others are just a printed layout saved as a PDF. {{brand}} handles both. If the form has fillable fields, it finds them for you: text boxes, checkboxes, radio buttons and dropdown lists all work as the form's author intended.",
+      "If the form is not fillable, you can still type anywhere on the page, line text up with the printed boxes, and add ticks, crosses, a date or your signature. When you're done you can flatten the form so the answers become a permanent part of the page. The form and your answers stay in your browser."
+    ],
+    "steps": [
+      "Open the PDF form.",
+      "Click into the existing fields to fill them, or use the text tool to type on a form without fields.",
+      "Add tick marks, the date or your signature where needed, and choose whether to flatten the fields.",
+      "Download the completed form or save it to My Documents."
+    ],
+    "features": [
+      {
+        "title": "Works with real form fields",
+        "text": "Text fields, checkboxes, radio buttons and dropdowns are recognised and filled in place, so the values remain proper form data that other PDF software can read."
+      },
+      {
+        "title": "Type anywhere on flat forms",
+        "text": "For forms that are only printed lines and boxes, place text exactly where it belongs and adjust its size so it fits the space."
+      },
+      {
+        "title": "Optional flattening",
+        "text": "Flattening turns the filled fields into ordinary page content, so the answers can't be changed accidentally and look the same in every viewer."
+      },
+      {
+        "title": "Ticks, dates and signatures",
+        "text": "Check and cross marks, a date stamp and a saved signature are all available alongside the form tools."
+      }
+    ],
+    "tips": [
+      "Don't flatten if the recipient needs to process the form electronically; some organisations read the field values automatically.",
+      "Keep an unflattened copy in My Documents in case you need to correct an answer later.",
+      "On a flat form, zoom in before placing text so it lines up neatly with the printed boxes."
+    ],
+    "faq": [
+      {
+        "q": "How do I know if my PDF has fillable fields?",
+        "a": "Open it in {{brand}}. If the form has fields they become clickable boxes; if nothing is clickable, the form is flat and you can type on it with the text tool instead."
+      },
+      {
+        "q": "Are my answers sent anywhere?",
+        "a": "No. Forms often contain personal details, which is exactly why filling happens entirely in your browser. Nothing is uploaded to a server."
+      },
+      {
+        "q": "What does flattening do?",
+        "a": "It merges the field values into the page, so they become regular printed content and can no longer be edited as form fields."
+      },
+      {
+        "q": "Does it run form calculations or scripts?",
+        "a": "Interactive scripts built into some forms, such as automatic totals, may not run. Check any calculated values and enter them yourself if needed."
+      }
+    ],
+    "related": [
+      "sign",
+      "flatten",
+      "edit"
+    ]
+  },
+  {
+    "id": "annotate",
+    "slug": "annotate-pdf",
+    "h1": "Annotate PDFs online — highlight, draw and comment",
+    "metaTitle": "Annotate PDF Online: Highlight & Comment | {{brand}}",
+    "metaDescription": "Highlight, underline, strike through, draw, add shapes and arrows, and leave real PDF comments. Mark up documents in your browser, no upload.",
+    "tagline": "Mark up a document the way you would with a pen, then share it as a normal PDF.",
+    "intro": [
+      "Reviewing a contract, grading an essay or giving feedback on a design draft usually comes down to the same few marks: highlight this, cross that out, circle a problem and write a note beside it. {{brand}} gives you those tools in a simple toolbar that works with a mouse, a trackpad or a finger.",
+      "Comments are added as real PDF sticky notes, so the person you send the file to can open them in Adobe Acrobat, Preview or most other PDF readers. Because annotation happens in your browser, drafts and confidential reviews are never uploaded to an outside service."
+    ],
+    "steps": [
+      "Open the PDF you want to review.",
+      "Select a markup tool: highlight, underline, strikethrough, pen, shape, arrow or comment.",
+      "Mark the page, change colours as you go, and use undo if a stroke goes wrong.",
+      "Download the annotated PDF or save it to My Documents to continue later."
+    ],
+    "features": [
+      {
+        "title": "Text markup",
+        "text": "Highlight, underline and strike through passages to show what matters and what should change."
+      },
+      {
+        "title": "Freehand drawing and shapes",
+        "text": "Circle a figure, box off a paragraph, or draw lines and arrows that point to exactly the problem you mean."
+      },
+      {
+        "title": "Proper PDF comments",
+        "text": "Sticky-note comments are saved as standard PDF annotations rather than flattened text, so reviewers see them as notes they can open."
+      },
+      {
+        "title": "Review-friendly extras",
+        "text": "Find text to jump to a phrase, zoom in on small print, and print the marked-up copy when you need paper."
+      }
+    ],
+    "tips": [
+      "Use one colour per type of feedback, for example yellow for questions and red for required changes, so the reader can scan your notes quickly.",
+      "Save to My Documents if a review will take more than one sitting; the copy stays in this browser until you delete it.",
+      "If someone else needs to edit the wording rather than read your notes, use Edit PDF instead of annotating."
+    ],
+    "faq": [
+      {
+        "q": "Will other people see my comments in their PDF reader?",
+        "a": "They should. Comments are written as standard PDF sticky-note annotations, which most desktop and mobile PDF readers display."
+      },
+      {
+        "q": "Can I annotate on a tablet or phone?",
+        "a": "Yes. The pen and markup tools respond to touch, and a stylus gives you finer control for handwriting."
+      },
+      {
+        "q": "Is a confidential document safe to annotate here?",
+        "a": "The file is processed only in your browser and is not uploaded, so it stays on your device unless you choose to send it to someone."
+      },
+      {
+        "q": "Can I turn annotations into permanent page content?",
+        "a": "Drawn marks are already part of the saved PDF. Some viewers let readers hide or delete comments, so if a mark must never be removed, keep that in mind when sharing."
+      }
+    ],
+    "related": [
+      "edit",
+      "sign",
+      "watermark"
+    ]
+  },
+  {
+    "id": "organize",
+    "slug": "organize-pdf-pages",
+    "h1": "Organize PDF pages — reorder, rotate, insert and delete",
+    "metaTitle": "Organize PDF Pages: Reorder, Rotate | {{brand}}",
+    "metaDescription": "Drag PDF pages into a new order, rotate, duplicate or delete them, insert blank pages and append another PDF, all in one view. Free, nothing uploaded.",
+    "tagline": "See every page at once and arrange the document exactly the way you want it.",
+    "intro": [
+      "A scanned stack that came out in the wrong order, a report missing its divider pages, a sideways chart in the middle of a slide deck: these are page problems, not text problems. The organizer shows every page as a thumbnail so you can fix them visually, the way you would rearrange sheets of paper on a desk.",
+      "Drag thumbnails to reorder, rotate any page, duplicate the ones you need twice, insert blank pages where you want space for notes, delete what doesn't belong, and append a second PDF to the end. All of it happens on your device, so even large internal documents aren't uploaded."
+    ],
+    "steps": [
+      "Open a PDF to see thumbnails of all its pages.",
+      "Drag pages into the order you want and use each page's controls to rotate, duplicate or delete it.",
+      "Insert blank pages or append another PDF if you need to add material.",
+      "Save the reorganised document as a new PDF."
+    ],
+    "features": [
+      {
+        "title": "Drag-and-drop reordering",
+        "text": "Move pages by dragging their thumbnails. The order you see is the order you get in the saved file."
+      },
+      {
+        "title": "Per-page rotation and duplication",
+        "text": "Turn a single landscape page upright without touching the rest, or copy a page when a form or template needs repeating."
+      },
+      {
+        "title": "Blank pages on demand",
+        "text": "Add empty pages between sections for handwritten notes, double-sided printing or chapter breaks."
+      },
+      {
+        "title": "Append another PDF",
+        "text": "Bring in pages from a second file and then arrange them alongside the originals in the same view."
+      }
+    ],
+    "tips": [
+      "For a quick job that only needs combining files, Merge PDF is faster; use the organizer when you also need to rearrange or tidy pages.",
+      "Zoom the thumbnails out on long documents so you can drag a page a long way without scrolling.",
+      "Deleting pages here doesn't change your original file. Keep it until you've checked the new version."
+    ],
+    "faq": [
+      {
+        "q": "Does reordering pages affect quality?",
+        "a": "No. Pages are moved as they are, so text, images and fonts are kept exactly as they were."
+      },
+      {
+        "q": "Is there a page limit?",
+        "a": "There's no fixed limit. Very long or image-heavy documents depend on your device's memory, so an older phone may be slower than a laptop."
+      },
+      {
+        "q": "Are my pages uploaded to show the thumbnails?",
+        "a": "No. The thumbnails are drawn in your browser from the file on your device; nothing is sent to a server."
+      },
+      {
+        "q": "Can I rotate every page at once?",
+        "a": "The organizer rotates individual pages. To turn a whole document or a range of pages, the Rotate PDF tool is quicker."
+      }
+    ],
+    "related": [
+      "merge",
+      "split",
+      "rotate"
+    ]
+  },
+  {
+    "id": "merge",
+    "slug": "merge-pdf",
+    "h1": "Merge PDF files into one — free and in your browser",
+    "metaTitle": "Merge PDF Files Online, Free & Private | {{brand}}",
+    "metaDescription": "Combine several PDFs into a single file. Drag them into the right order and download one PDF. Processed on your device, with no upload and no file limit.",
+    "tagline": "Turn a pile of separate PDFs into one tidy document.",
+    "intro": [
+      "Job applications, insurance claims and tax returns often ask for \"a single PDF\" when your paperwork is spread across a CV, a cover letter, scanned receipts and a couple of certificates. Merge PDF puts them together in whatever order you choose, so the person receiving them gets one file to open.",
+      "Add as many files as you need; there's no cap on how many you can combine. Merging runs in your browser rather than on a server, which matters when the files contain bank details, ID scans or medical letters you'd rather not hand to a website."
+    ],
+    "steps": [
+      "Choose or drop two or more PDF files.",
+      "Drag the files into the order they should appear in the finished document.",
+      "Press Merge PDFs to combine them.",
+      "Download the merged PDF or save it to My Documents."
+    ],
+    "features": [
+      {
+        "title": "Order by dragging",
+        "text": "Files appear as a list you can rearrange before merging, so you don't have to rename them to get the sequence right."
+      },
+      {
+        "title": "No limit on file count",
+        "text": "Combine two files or twenty. Practical limits come only from your device's memory with very large documents."
+      },
+      {
+        "title": "Pages kept intact",
+        "text": "Each page is copied as it is, keeping its text selectable and its images at their original quality."
+      },
+      {
+        "title": "Private by design",
+        "text": "The files are read and joined in your browser tab, and the merged result is created on your device."
+      }
+    ],
+    "tips": [
+      "If you also need to remove or rearrange individual pages after merging, open the result in Organize PDF pages.",
+      "Merging adds the file sizes together. If the result is too big for an email or upload form, run it through Compress PDF.",
+      "Password-protected files need to be unlocked first, using the password you were given."
+    ],
+    "faq": [
+      {
+        "q": "How many PDFs can I merge at once?",
+        "a": "There's no set limit. The only constraint is your device's available memory when files are very large."
+      },
+      {
+        "q": "Are the files uploaded to merge them?",
+        "a": "No. Everything happens in your browser, so the documents never leave your computer or phone."
+      },
+      {
+        "q": "Will form fields and links still work?",
+        "a": "Usually page content, including links, carries over. Interactive form fields from different files can clash or behave unexpectedly after merging, so flatten forms first if their values matter."
+      },
+      {
+        "q": "Can I merge images with PDFs?",
+        "a": "Convert the images first with JPG to PDF, then merge the resulting PDF with your other files."
+      }
+    ],
+    "related": [
+      "split",
+      "organize",
+      "compress"
+    ]
+  },
+  {
+    "id": "split",
+    "slug": "split-pdf",
+    "h1": "Split a PDF into separate files",
+    "metaTitle": "Split PDF by Pages or Ranges, Free | {{brand}}",
+    "metaDescription": "Split a PDF by custom page ranges, every few pages, or into single pages. Get all the new PDFs in one ZIP. Runs in your browser, so nothing is uploaded.",
+    "tagline": "Break one large PDF into the smaller files you actually need.",
+    "intro": [
+      "A bank might send a year of statements as one file, or a scanner might save a whole afternoon's paperwork as a single PDF. Split PDF divides it into pieces in three ways: by ranges you type in, such as 1-3 and 4-10; into equal chunks of a set number of pages; or into one file per page.",
+      "When the split produces several documents, they're packed into a single ZIP so you download everything at once instead of clicking through a dozen save prompts. The splitting is done on your own device, and the original PDF is left untouched."
+    ],
+    "steps": [
+      "Choose the PDF you want to split.",
+      "Pick a mode: custom ranges, every N pages, or every page.",
+      "Enter your ranges or page count and press Split PDF.",
+      "Download the ZIP containing the new PDF files."
+    ],
+    "features": [
+      {
+        "title": "Custom ranges",
+        "text": "Type exactly the ranges you want, for example 1-2, 3-7, 8-12, and each range becomes its own PDF."
+      },
+      {
+        "title": "Fixed-size chunks",
+        "text": "Split every N pages, which suits documents with a repeating structure such as two-page invoices or four-page forms."
+      },
+      {
+        "title": "One page per file",
+        "text": "Separate every page into its own PDF when you need to file or send pages individually."
+      },
+      {
+        "title": "One ZIP download",
+        "text": "Multiple outputs are bundled into a ZIP archive that every modern computer and phone can open."
+      }
+    ],
+    "tips": [
+      "If you only want a few pages as one new file, Extract pages is simpler than splitting.",
+      "Check the page numbers in the preview before splitting; printed page numbers in a document don't always match the PDF's actual page order.",
+      "On a phone, open the downloaded ZIP with your file manager app to see the individual PDFs."
+    ],
+    "faq": [
+      {
+        "q": "Why do I get a ZIP file?",
+        "a": "When a split produces more than one PDF, packing them into one ZIP lets you download them together. Unzip it to get the separate files."
+      },
+      {
+        "q": "Does splitting reduce quality?",
+        "a": "No. Pages are copied without being re-rendered, so text and images look exactly as before."
+      },
+      {
+        "q": "Is my document sent to a server?",
+        "a": "No. The PDF is split inside your browser and the ZIP is created on your device."
+      },
+      {
+        "q": "Can I split a password-protected PDF?",
+        "a": "You'll need to remove the password first with Unlock PDF, which only works if you know it."
+      }
+    ],
+    "related": [
+      "extract",
+      "merge",
+      "delete-pages"
+    ]
+  },
+  {
+    "id": "extract",
+    "slug": "extract-pdf-pages",
+    "h1": "Extract pages from a PDF",
+    "metaTitle": "Extract Pages from PDF Online, Free | {{brand}}",
+    "metaDescription": "Pick the pages you need and save them as a new PDF, leaving the original unchanged. Select pages visually or by number. Free, private and browser-based.",
+    "tagline": "Pull out just the pages that matter and save them as their own PDF.",
+    "intro": [
+      "Sometimes you need two pages from a ninety-page document: the signed page of a contract, one chapter of a manual, or the summary page of a lab report. Sending the whole file is clumsy and may share more than you intended. Extract pages lets you choose exactly which pages go into a new PDF.",
+      "Select pages by clicking thumbnails or by typing numbers and ranges. The extracted pages are copied into a fresh document in the order they appear, and your original file is left as it was. As with every tool here, the work is done in your browser rather than on a remote server."
+    ],
+    "steps": [
+      "Open the PDF that contains the pages you need.",
+      "Click the page thumbnails to select the pages you want to keep.",
+      "Optionally tick \"Save each selected page as a separate PDF\", then press Extract pages.",
+      "Download the new PDF or save it to My Documents."
+    ],
+    "features": [
+      {
+        "title": "Visual selection",
+        "text": "Thumbnails show you each page so you pick the right ones even when the document has no page numbers printed on it."
+      },
+      {
+        "title": "Number and range input",
+        "text": "Type something like 2, 5, 9-12 to select quickly in long documents."
+      },
+      {
+        "title": "Original stays intact",
+        "text": "Extraction creates a new file. Nothing is removed from the PDF you opened."
+      },
+      {
+        "title": "Share only what's needed",
+        "text": "Sending only the relevant pages keeps unrelated personal or business information out of someone else's inbox."
+      }
+    ],
+    "tips": [
+      "Extracting is the opposite of deleting: choose Extract when you want to keep a few pages, and Delete pages when you want to drop a few.",
+      "If the pages you extract contain information the recipient shouldn't see, use Edit PDF's whiteout first, which removes the covered text from the file.",
+      "Need several separate files instead of one? Use Split PDF with custom ranges."
+    ],
+    "faq": [
+      {
+        "q": "Does extracting remove pages from my original file?",
+        "a": "No. A new PDF is created with the selected pages, and the file you opened is unchanged."
+      },
+      {
+        "q": "Can I change the order of extracted pages?",
+        "a": "Pages come out in document order. To rearrange them, open the new file in Organize PDF pages."
+      },
+      {
+        "q": "Is anything uploaded?",
+        "a": "No. Page selection and extraction both happen locally in your browser."
+      },
+      {
+        "q": "Will links in the extracted pages still work?",
+        "a": "Links to websites normally keep working. Links that jumped to other pages of the original document may stop working if those pages weren't extracted."
+      }
+    ],
+    "related": [
+      "split",
+      "delete-pages",
+      "organize"
+    ]
+  },
+  {
+    "id": "delete-pages",
+    "slug": "delete-pdf-pages",
+    "h1": "Delete pages from a PDF",
+    "metaTitle": "Delete PDF Pages Online, Free & Private | {{brand}}",
+    "metaDescription": "Remove blank, duplicate or unwanted pages from a PDF. Select them by thumbnail or page number and download a clean copy. Free, no upload and no sign-up.",
+    "tagline": "Remove the pages you don't want and keep everything else exactly as it was.",
+    "intro": [
+      "Scanners love to add blank backs of single-sided sheets, exported reports often carry an empty last page, and shared documents sometimes include an appendix that isn't meant for everyone. Delete pages lets you remove them without touching the rest of the document.",
+      "You see every page as a thumbnail, mark the ones to drop, and save a new PDF that no longer contains them. Removed pages are left out of the new file rather than hidden, and the remaining pages keep their original text, images and quality. The process runs on your device."
+    ],
+    "steps": [
+      "Open the PDF.",
+      "Click the thumbnails of the pages you want to remove.",
+      "Press Delete selected pages to create the trimmed document.",
+      "Download the result or save it to My Documents."
+    ],
+    "features": [
+      {
+        "title": "Spot blank pages quickly",
+        "text": "Thumbnails make empty scanner pages and stray separators easy to see and select."
+      },
+      {
+        "title": "Select many at once",
+        "text": "Mark scattered pages or whole ranges in one pass instead of removing them one by one."
+      },
+      {
+        "title": "Removed for real",
+        "text": "Deleted pages are not included in the saved PDF at all, so they can't be found by scrolling or searching."
+      },
+      {
+        "title": "No quality loss",
+        "text": "The pages you keep are copied unchanged, with selectable text and original images."
+      }
+    ],
+    "tips": [
+      "Keep your original file until you've checked the new one; deletion can't be undone once you've closed the tab.",
+      "If you're removing most of a document, Extract pages may be quicker: select the few pages you want to keep instead.",
+      "To hide part of a page rather than a whole page, use whiteout in Edit PDF."
+    ],
+    "faq": [
+      {
+        "q": "Are deleted pages really gone from the file?",
+        "a": "Yes. They aren't written into the new PDF, so they aren't hidden or recoverable from that file."
+      },
+      {
+        "q": "Can I undo a deletion?",
+        "a": "Your original PDF isn't modified, so you can always open it again and start over."
+      },
+      {
+        "q": "Does this work on large scanned documents?",
+        "a": "Yes, though very large scans take longer to show thumbnails on slower devices because everything is processed locally."
+      },
+      {
+        "q": "Is my file uploaded?",
+        "a": "No. Selecting and removing pages happens entirely in your browser."
+      }
+    ],
+    "related": [
+      "extract",
+      "organize",
+      "split"
+    ]
+  },
+  {
+    "id": "rotate",
+    "slug": "rotate-pdf",
+    "h1": "Rotate PDF pages and save them the right way up",
+    "metaTitle": "Rotate PDF Pages Online and Save | {{brand}}",
+    "metaDescription": "Turn sideways or upside-down PDF pages the right way round and save the change permanently. Rotate all pages or only the ones you choose. Free and private.",
+    "tagline": "Fix sideways and upside-down pages so the document opens correctly for everyone.",
+    "intro": [
+      "Turning a page in your PDF viewer only changes how you see it on screen; the next person to open the file still gets it sideways. Rotate PDF changes the orientation stored in the file itself, so the pages open the right way up on every device and print correctly.",
+      "Rotate the whole document in one go, or pick individual pages, which is handy when a scan mixes portrait letters with a landscape spreadsheet. The rotation is applied in your browser without re-rendering the pages, so text stays sharp and selectable."
+    ],
+    "steps": [
+      "Choose the PDF with the pages that need turning.",
+      "Click the thumbnails of the pages that are the wrong way round, or select none to rotate every page.",
+      "Pick 90° right, 180° or 90° left, then press Rotate pages.",
+      "Download the corrected PDF or save it to My Documents."
+    ],
+    "features": [
+      {
+        "title": "Permanent rotation",
+        "text": "The new orientation is saved into the PDF, not just your viewer, so it opens correctly for whoever receives it."
+      },
+      {
+        "title": "Selective or whole-document",
+        "text": "Rotate every page together or only the few that a scanner fed in the wrong way."
+      },
+      {
+        "title": "Lossless",
+        "text": "Pages are turned, not converted to images, so quality and searchable text are preserved."
+      },
+      {
+        "title": "Thumbnail preview",
+        "text": "You see each page's new orientation before you save, so mistakes are easy to spot."
+      }
+    ],
+    "tips": [
+      "Phone scans of documents are often upside down rather than sideways; look at the thumbnail text, not the page shape.",
+      "If you also need to reorder or remove pages, do it all at once in Organize PDF pages.",
+      "Rotating doesn't straighten a page that was scanned slightly crooked; it turns pages in 90° steps."
+    ],
+    "faq": [
+      {
+        "q": "Why does my rotated PDF still open sideways for other people?",
+        "a": "Most viewers only rotate the display temporarily. Saving the file through Rotate PDF stores the orientation in the document itself."
+      },
+      {
+        "q": "Will rotating reduce quality?",
+        "a": "No. The page content isn't redrawn, so text and images stay exactly as sharp as before."
+      },
+      {
+        "q": "Can I straighten a slightly tilted scan?",
+        "a": "No. The tool turns pages in whole steps, so small tilts from scanning can't be corrected here."
+      },
+      {
+        "q": "Does the file leave my device?",
+        "a": "No. Rotation is applied in your browser and the new file is saved locally."
+      }
+    ],
+    "related": [
+      "organize",
+      "merge",
+      "compress"
+    ]
+  },
+  {
+    "id": "compress",
+    "slug": "compress-pdf",
+    "h1": "Compress a PDF and reduce its file size",
+    "metaTitle": "Compress PDF: Reduce File Size Online | {{brand}}",
+    "metaDescription": "Shrink a PDF with four compression levels, from lossless clean-up to maximum reduction. Pick the balance of size and quality you need. Nothing is uploaded.",
+    "tagline": "Make a PDF small enough to email or upload, at the quality level you choose.",
+    "intro": [
+      "Upload forms and email providers often reject attachments over a certain size, and scanned documents are frequently the culprit. Compress PDF offers four levels so you decide the trade-off. Light only cleans up the file's internal structure, with no change in quality. Recommended optimises images to about 150 dpi while text stays sharp and selectable.",
+      "Strong takes images down to roughly 100 dpi for a smaller file. Extreme turns every page into an image, which gives the smallest size but means text can no longer be selected or searched. If compression wouldn't make your file any smaller, {{brand}} keeps the original instead of handing you a bigger one."
+    ],
+    "steps": [
+      "Choose the PDF you want to shrink.",
+      "Select a compression level: Light, Recommended, Strong or Extreme.",
+      "Press Compress PDF and compare the old and new sizes.",
+      "Download the smaller PDF or save it to My Documents."
+    ],
+    "features": [
+      {
+        "title": "Light: no quality loss",
+        "text": "Removes redundant data and tidies the file's structure. Gains are modest, but the pages look exactly the same."
+      },
+      {
+        "title": "Recommended: around 150 dpi images",
+        "text": "A good default for scans and photo-heavy documents. Text stays crisp and selectable, and images remain clear on screen and in normal printing."
+      },
+      {
+        "title": "Strong and Extreme",
+        "text": "Strong lowers images to about 100 dpi. Extreme rasterises every page for the smallest file, at the cost of selectable text."
+      },
+      {
+        "title": "Never makes it bigger",
+        "text": "If the compressed version isn't smaller, you get the original file back rather than a worse one."
+      }
+    ],
+    "tips": [
+      "Start with Recommended. Only move to Strong or Extreme if the file is still too large.",
+      "Avoid Extreme for contracts, forms or anything someone may need to search or copy text from, because the text becomes part of an image.",
+      "A PDF that is mostly text is often small already; big savings usually come from documents with scanned pages or photos."
+    ],
+    "faq": [
+      {
+        "q": "How much smaller will my PDF get?",
+        "a": "It depends on what's inside. Files full of high-resolution scans or photos shrink a lot, while text-only documents may barely change."
+      },
+      {
+        "q": "Will my text still be selectable?",
+        "a": "Yes with Light, Recommended and Strong. With Extreme, each page becomes an image, so text can't be selected or searched."
+      },
+      {
+        "q": "Why did I get the same file back?",
+        "a": "If compression couldn't produce a smaller file, {{brand}} keeps your original so you never end up with a larger one."
+      },
+      {
+        "q": "Is my file uploaded for compression?",
+        "a": "No. Compression runs in your browser using your device's processor, so the document stays with you."
+      },
+      {
+        "q": "Can compression make images blurry?",
+        "a": "At Strong and Extreme, fine detail in photos and small print inside images can soften. Check the result before sending if image detail matters."
+      }
+    ],
+    "related": [
+      "merge",
+      "pdf-to-jpg",
+      "split"
+    ]
+  },
+  {
+    "id": "pdf-to-word",
+    "slug": "pdf-to-word",
+    "h1": "Convert PDF to Word (.docx) online",
+    "metaTitle": "PDF to Word Converter, Free & Private | {{brand}}",
+    "metaDescription": "Turn a PDF into a Word .docx file. Choose editable text to rebuild paragraphs and headings, or exact layout to keep each page's look. No upload needed.",
+    "tagline": "Get a Word document you can actually work with, or one that looks exactly like the original.",
+    "intro": [
+      "PDF to Word gives you two conversion modes because people want different things from it. Editable text rebuilds the content as real Word paragraphs, headings and font sizes, so you can rewrite, restyle and reflow it in Microsoft Word, LibreOffice or Google Docs. This is the mode to use when you need to reuse the words.",
+      "Exact layout places each PDF page into the Word file as an image, so it looks identical but can't be edited as text. That suits scanned documents, which contain pictures of text rather than text itself, and pages where appearance matters more than editing. Conversion happens in your browser, not on a server."
+    ],
+    "steps": [
+      "Choose the PDF you want to convert.",
+      "Pick a mode: Editable text or Exact layout.",
+      "Press Convert to Word.",
+      "Download the .docx file and open it in your word processor."
+    ],
+    "features": [
+      {
+        "title": "Editable text mode",
+        "text": "Reconstructs paragraphs, headings and font sizes from the PDF so the Word file behaves like a normal document rather than a collection of floating boxes."
+      },
+      {
+        "title": "Exact layout mode",
+        "text": "Each page becomes an image in the .docx, keeping complex designs, diagrams and scans visually faithful."
+      },
+      {
+        "title": "Standard .docx output",
+        "text": "The file opens in Microsoft Word, LibreOffice Writer, Google Docs and other editors that support Word documents."
+      },
+      {
+        "title": "Private conversion",
+        "text": "Reports, CVs and contracts are converted on your device, so their contents aren't shared with a conversion service."
+      }
+    ],
+    "tips": [
+      "Scanned PDFs need Exact layout. Editable text mode works from the text stored in the PDF, and a scan has none.",
+      "Multi-column layouts, text boxes and complex tables won't always map perfectly onto Word paragraphs. Expect to tidy up formatting in documents with elaborate designs.",
+      "If you only need to change a few words, editing the PDF directly with Edit PDF keeps the layout and avoids converting at all."
+    ],
+    "faq": [
+      {
+        "q": "Which mode should I choose?",
+        "a": "Choose Editable text when you want to change the wording. Choose Exact layout when the document must look the same, or when it's a scan."
+      },
+      {
+        "q": "Why is my scanned PDF not editable in Word?",
+        "a": "A scan stores each page as a picture. Exact layout keeps that picture; it doesn't turn the image into editable text."
+      },
+      {
+        "q": "Will the Word file look exactly like my PDF?",
+        "a": "In Exact layout, yes. In Editable text mode the content and structure carry over, but complex layouts are simplified so the text can flow."
+      },
+      {
+        "q": "Is my document uploaded?",
+        "a": "No. The conversion runs in your browser and the .docx is created on your device."
+      }
+    ],
+    "related": [
+      "word-to-pdf",
+      "pdf-to-text",
+      "edit"
+    ]
+  },
+  {
+    "id": "pdf-to-jpg",
+    "slug": "pdf-to-jpg",
+    "h1": "Convert PDF pages to JPG images",
+    "metaTitle": "PDF to JPG Converter Online, Free | {{brand}}",
+    "metaDescription": "Save PDF pages as JPG images at 72, 150 or 300 dpi. Choose which pages to convert and get many images in one ZIP. Converted in your browser, not uploaded.",
+    "tagline": "Turn PDF pages into JPG pictures you can post, paste or preview anywhere.",
+    "intro": [
+      "JPG is the format almost everything accepts: messaging apps, social networks, slide decks, website builders and photo galleries. PDF to JPG renders the pages you choose as images, so you can drop a flyer into a chat, put a chart into a presentation or share a single page without sending the whole document.",
+      "Pick a resolution to match the job: 72 dpi for quick previews, 150 dpi for screens and most sharing, or 300 dpi for printing and zooming in on detail. Converting many pages produces a ZIP so you get them all in one download. Rendering is done locally in your browser."
+    ],
+    "steps": [
+      "Choose the PDF.",
+      "Select the pages to convert and a resolution: 72, 150 or 300 dpi.",
+      "Press Convert to JPG.",
+      "Download the JPG, or a ZIP if you converted several pages."
+    ],
+    "features": [
+      {
+        "title": "Three resolutions",
+        "text": "72 dpi keeps files tiny, 150 dpi is a good all-round choice, and 300 dpi gives print-quality detail."
+      },
+      {
+        "title": "Choose your pages",
+        "text": "Convert one page, a selection, or the whole document instead of always getting every page."
+      },
+      {
+        "title": "ZIP for multiple pages",
+        "text": "Many images arrive in a single archive, named in page order."
+      },
+      {
+        "title": "Compact files",
+        "text": "JPG compression keeps images small, which suits photos and scanned pages that need to be emailed or posted."
+      }
+    ],
+    "tips": [
+      "For pages with sharp text, line art or a transparent look, PDF to PNG gives crisper edges than JPG.",
+      "300 dpi images of A4 or Letter pages are large. Use 150 dpi unless you plan to print or crop in closely.",
+      "Once a page is a JPG, its text can't be selected or edited; keep the PDF if you might need the text later."
+    ],
+    "faq": [
+      {
+        "q": "What resolution should I pick?",
+        "a": "Use 150 dpi for on-screen sharing, 300 dpi for printing, and 72 dpi when you just need a small preview."
+      },
+      {
+        "q": "Why did I get a ZIP file?",
+        "a": "When you convert several pages, the images are bundled into a ZIP so they download together. Extract it to see each JPG."
+      },
+      {
+        "q": "Is my PDF uploaded?",
+        "a": "No. Pages are drawn and saved as images inside your browser."
+      },
+      {
+        "q": "Is there any quality loss?",
+        "a": "JPG uses lossy compression, so very fine text can show slight blurring around edges. PNG avoids this at the cost of larger files."
+      }
+    ],
+    "related": [
+      "pdf-to-png",
+      "jpg-to-pdf",
+      "compress"
+    ]
+  },
+  {
+    "id": "pdf-to-png",
+    "slug": "pdf-to-png",
+    "h1": "Convert PDF pages to PNG images",
+    "metaTitle": "PDF to PNG Converter, High Quality | {{brand}}",
+    "metaDescription": "Export PDF pages as sharp, lossless PNG images at 72, 150 or 300 dpi. Pick specific pages and download them as a ZIP. Free, private, in your browser.",
+    "tagline": "Lossless page images with crisp text and clean lines.",
+    "intro": [
+      "PNG is a lossless format, which makes it the better choice when a page is mostly text, diagrams, charts or logos. Edges stay clean instead of picking up the faint smudging that JPG compression can add, so screenshots of documentation, slides and technical drawings remain easy to read.",
+      "Choose which pages to export and a resolution of 72, 150 or 300 dpi. A single page downloads as one PNG; several pages are delivered together in a ZIP. As with all {{brand}} tools, the pages are rendered on your own device, so the PDF isn't sent anywhere."
+    ],
+    "steps": [
+      "Open the PDF whose pages you want as images.",
+      "Select pages and a resolution.",
+      "Press Convert to PNG.",
+      "Download the image, or the ZIP for multiple pages."
+    ],
+    "features": [
+      {
+        "title": "Lossless quality",
+        "text": "No compression artefacts, so small fonts, thin lines and flat colours look exactly as rendered."
+      },
+      {
+        "title": "72, 150 or 300 dpi",
+        "text": "Match the output to where it's going, from quick thumbnails to high-resolution images for print or documentation."
+      },
+      {
+        "title": "Page selection",
+        "text": "Export just the slide or diagram you need rather than the whole file."
+      },
+      {
+        "title": "Batch download as ZIP",
+        "text": "Several pages come in one archive, ready to drop into a folder or a design tool."
+      }
+    ],
+    "tips": [
+      "PNG files are larger than JPG. For scanned photos or long documents you want to email, PDF to JPG is usually more practical.",
+      "Use 150 dpi for images going into slides or web pages; 300 dpi is best when someone may print or zoom in.",
+      "If you need the words rather than a picture of them, use PDF to Text or PDF to Word."
+    ],
+    "faq": [
+      {
+        "q": "Should I use PNG or JPG?",
+        "a": "PNG is better for text, charts and graphics because it's lossless. JPG is better for photos and scans when file size matters."
+      },
+      {
+        "q": "Can I convert only one page?",
+        "a": "Yes. Select just that page and you'll get a single PNG without a ZIP."
+      },
+      {
+        "q": "Does conversion happen online?",
+        "a": "It happens in your web browser, but nothing is uploaded. The page loads the tool, and your file is processed on your device."
+      },
+      {
+        "q": "Are PNG files from a whole document large?",
+        "a": "They can be, especially at 300 dpi. Convert fewer pages or a lower resolution if storage or upload limits are tight."
+      }
+    ],
+    "related": [
+      "pdf-to-jpg",
+      "pdf-to-text",
+      "jpg-to-pdf"
+    ]
+  },
+  {
+    "id": "pdf-to-text",
+    "slug": "pdf-to-text",
+    "h1": "Extract text from a PDF to a plain .txt file",
+    "metaTitle": "PDF to Text: Extract Text from PDF | {{brand}}",
+    "metaDescription": "Pull the text out of a PDF and save it as a plain .txt file you can search, paste or process. No formatting clutter and no upload. Works on any device.",
+    "tagline": "Get the words out of a PDF without fighting with copy and paste.",
+    "intro": [
+      "Copying text out of a PDF often brings broken lines, odd spacing and stray characters along with it. PDF to Text saves the document's text into a plain .txt file instead. You get the words without fonts, colours or layout, ready for a note, a spreadsheet, a translation tool or a script that needs to search the content.",
+      "Plain text files are tiny, open in every editor on every operating system, and are easy to search. The extraction reads the text already stored in the PDF and runs entirely in your browser, which is useful when the document is something you wouldn't paste into an online service."
+    ],
+    "steps": [
+      "Choose the PDF.",
+      "Press Extract text.",
+      "Download the .txt file and open it in any text editor."
+    ],
+    "features": [
+      {
+        "title": "Clean plain text",
+        "text": "Formatting is stripped away so you're left with words you can paste anywhere without unwanted styling."
+      },
+      {
+        "title": "Universal format",
+        "text": ".txt files open in Notepad, TextEdit, code editors, phone apps and nearly any software that handles text."
+      },
+      {
+        "title": "Good for reuse and analysis",
+        "text": "Use the output for quoting, word counts, translation, search or feeding into your own scripts."
+      },
+      {
+        "title": "Local extraction",
+        "text": "The text is read from the PDF on your device, with nothing sent to a remote server."
+      }
+    ],
+    "tips": [
+      "Scanned PDFs contain images, not text, so this tool may return little or nothing for them. If you need to edit wording in such a file, Edit PDF's OCR is the better route.",
+      "Tables and multi-column pages come out as running text, so columns may be interleaved. Check the order before relying on it.",
+      "If you want to keep headings and paragraph styling, convert with PDF to Word in Editable text mode instead."
+    ],
+    "faq": [
+      {
+        "q": "Why is my .txt file empty?",
+        "a": "The PDF probably consists of scanned images with no stored text. PDF to Text reads existing text and can't pull words out of a picture."
+      },
+      {
+        "q": "Will it keep tables and columns?",
+        "a": "Plain text has no layout, so tables and columns become lines of text and their order may need tidying."
+      },
+      {
+        "q": "Does it work with Arabic PDFs?",
+        "a": "It extracts whatever text the PDF stores. Some PDFs, particularly some exported or billing documents, use fonts that don't record which letters they contain, and their text may come out garbled."
+      },
+      {
+        "q": "Is my PDF kept private?",
+        "a": "Yes. Extraction happens in your browser and the file is not uploaded."
+      }
+    ],
+    "related": [
+      "pdf-to-word",
+      "edit",
+      "pdf-to-png"
+    ]
+  },
+  {
+    "id": "extract-images",
+    "slug": "extract-images-from-pdf",
+    "h1": "Extract images from a PDF",
+    "metaTitle": "Extract Images from PDF: Save Every Picture | {{brand}}",
+    "metaDescription": "Pull every photo, logo and scan out of a PDF in its original quality. JPEG photos are saved exactly as stored, with no recompression. Free and private.",
+    "tagline": "Get every picture out of a PDF in its original quality, in one download.",
+    "intro": [
+      "Sometimes the image you need is locked inside a PDF: a product photo in a catalogue, a logo in a letterhead, or a chart in a report. Taking a screenshot loses quality and only captures what fits on screen. Extract images reads the pictures stored inside the file and saves each one at its full stored resolution.",
+      "Photos kept as JPEG inside the PDF are saved byte for byte, so nothing is recompressed or softened. Other pictures, including transparent logos, scanned pages and fax-style black-and-white scans, are saved as lossless PNG files. A picture that appears on several pages is saved only once."
+    ],
+    "steps": [
+      "Choose the PDF that contains the pictures.",
+      "Check the preview grid. Tiny decorative images under 32 pixels are skipped unless you untick that option.",
+      "Pick Original to keep JPEG photos exactly as stored, or Always PNG.",
+      "Press Extract images and download a single picture or a ZIP of all of them."
+    ],
+    "features": [
+      {
+        "title": "Original quality",
+        "text": "JPEG photos are copied straight out of the file with no re-encoding, so you get exactly the pixels the PDF holds."
+      },
+      {
+        "title": "Handles transparency",
+        "text": "Logos and graphics with transparent backgrounds keep their transparency when saved as PNG."
+      },
+      {
+        "title": "Works on scans",
+        "text": "Pages from scanners, including compressed black-and-white and JPEG 2000 scans, can be saved as ordinary image files."
+      },
+      {
+        "title": "No duplicates",
+        "text": "A logo repeated in every page header is saved once, not once per page."
+      }
+    ],
+    "tips": [
+      "Untick “Skip tiny images” if you need small icons or bullets as well.",
+      "If a picture looks cut off in the PDF, the extracted file may show the whole original, because PDFs can hide part of an image.",
+      "Charts drawn as vector shapes, rather than pictures, are not images. Use PDF to PNG to capture those pages instead."
+    ],
+    "faq": [
+      {
+        "q": "Will the extracted images be the same quality as in the PDF?",
+        "a": "Yes. Images are saved at the resolution stored in the file, and JPEG photos are copied exactly when you choose Original."
+      },
+      {
+        "q": "Why are some pictures from my PDF missing?",
+        "a": "Some graphics are drawn with lines and shapes rather than stored as images, so there's nothing to extract. Very small images are also skipped unless you turn that option off."
+      },
+      {
+        "q": "Are my files uploaded?",
+        "a": "No. The PDF is read in your browser and the images are created on your device."
+      },
+      {
+        "q": "Can I get the images from a scanned PDF?",
+        "a": "Yes. Each scanned page is usually one large image, so you'll get one picture per page at the scan's resolution."
+      }
+    ],
+    "related": [
+      "pdf-to-jpg",
+      "compress-image",
+      "edit"
+    ]
+  },
+  {
+    "id": "jpg-to-pdf",
+    "slug": "jpg-to-pdf",
+    "h1": "Convert JPG and other images to PDF",
+    "metaTitle": "JPG to PDF: Convert Images to PDF Free | {{brand}}",
+    "metaDescription": "Combine JPG, PNG, WEBP, GIF or BMP images into one PDF. Set page size, orientation and margins, and arrange the order. Converted privately in your browser.",
+    "tagline": "Turn photos, screenshots and phone scans into a single, tidy PDF.",
+    "intro": [
+      "Photographing a receipt, a whiteboard or a signed form with your phone is quick; sending fifteen separate photos is not. JPG to PDF collects images into one PDF document with a page for each image. It accepts JPG, PNG, WEBP, GIF and BMP files, so screenshots and downloaded images work as well as camera photos.",
+      "You control the page setup: fit each page to its image, or use standard A4 or Letter paper, choose portrait or landscape, and add margins so nothing sits right against the edge when printed. The conversion runs on your phone or computer, which keeps photos of IDs and documents off other people's servers."
+    ],
+    "steps": [
+      "Choose or drop your images.",
+      "Arrange them in order and set page size (fit, A4 or Letter), orientation and margins.",
+      "Press Create PDF.",
+      "Download the PDF or save it to My Documents."
+    ],
+    "features": [
+      {
+        "title": "Five image formats",
+        "text": "JPG, PNG, WEBP, GIF and BMP can all be combined in the same PDF."
+      },
+      {
+        "title": "Fit or standard paper sizes",
+        "text": "Fit makes each page the size of its image; A4 and Letter give you a document that prints properly on normal paper."
+      },
+      {
+        "title": "Orientation and margins",
+        "text": "Pick portrait or landscape and add a margin so images aren't cropped by printers that can't print to the edge."
+      },
+      {
+        "title": "Multiple images, one file",
+        "text": "Each image becomes a page, in the order you set, ready to email or upload."
+      }
+    ],
+    "tips": [
+      "Photograph documents flat, in even light and from directly above; the PDF can only be as clear as the photos.",
+      "Large phone photos make large PDFs. If the result is too big to send, run it through Compress PDF.",
+      "Animated GIFs are added as a still image; animation can't be kept inside a PDF page."
+    ],
+    "faq": [
+      {
+        "q": "Can I mix PNG and JPG images in one PDF?",
+        "a": "Yes. All supported formats can be combined, and each image becomes its own page."
+      },
+      {
+        "q": "Will the text in my photos be searchable?",
+        "a": "No. The images are placed into the PDF as pictures, so their text isn't selectable or searchable."
+      },
+      {
+        "q": "Which page size should I choose?",
+        "a": "Use A4 or Letter if the PDF will be printed or submitted as a document. Use Fit if you just want each image shown at its own proportions."
+      },
+      {
+        "q": "Are my photos uploaded?",
+        "a": "No. Images are read and assembled into a PDF inside your browser."
+      }
+    ],
+    "related": [
+      "merge",
+      "compress",
+      "pdf-to-jpg"
+    ]
+  },
+  {
+    "id": "word-to-pdf",
+    "slug": "word-to-pdf",
+    "h1": "Convert Word documents to PDF",
+    "metaTitle": "Word to PDF Converter, Free & Private | {{brand}}",
+    "metaDescription": "Convert .docx or .txt files to PDF in your browser. Headings, paragraphs, bold and italic, lists, simple tables and images are kept. No Word needed.",
+    "tagline": "Make a PDF from a Word file even when you don't have Word installed.",
+    "intro": [
+      "PDFs look the same for everyone, which is why schools, employers and offices ask for them. Word to PDF converts a .docx file, or a plain .txt file, into a PDF directly in your browser. You don't need Microsoft Word on the device, which helps on a borrowed laptop, a Chromebook or a phone.",
+      "The converter keeps the parts most documents rely on: headings, paragraphs, bold and italic text, bulleted and numbered lists, simple tables and pictures. Complex layouts, such as text wrapped around images, multiple columns or elaborate templates, are simplified, so check the result before sending anything important."
+    ],
+    "steps": [
+      "Choose a .docx or .txt file, or drop it onto the page.",
+      "Pick the page size (A4 or Letter) and a body font.",
+      "Press Convert to PDF.",
+      "Download the finished PDF, or keep a copy in My Documents."
+    ],
+    "features": [
+      {
+        "title": "Core formatting preserved",
+        "text": "Headings, paragraphs, bold, italic and bulleted or numbered lists carry over into the PDF."
+      },
+      {
+        "title": "Simple tables and images",
+        "text": "Straightforward tables and pictures embedded in the document are included."
+      },
+      {
+        "title": "Plain text support",
+        "text": "Convert a .txt file into a clean, readable PDF in seconds."
+      },
+      {
+        "title": "No software or account",
+        "text": "Works in a browser tab on any operating system, with the document processed on your device."
+      }
+    ],
+    "tips": [
+      "For a CV or report with a carefully designed layout, exporting to PDF from Word or Google Docs itself will match the design more closely.",
+      "Older .doc files aren't supported; open and resave them as .docx first.",
+      "Fonts in the PDF may not match the original exactly, so check headings and spacing; the content and structure are kept."
+    ],
+    "faq": [
+      {
+        "q": "Do I need Microsoft Word installed?",
+        "a": "No. The conversion runs entirely in your browser, so any device with a modern browser can do it."
+      },
+      {
+        "q": "Will my document look exactly the same?",
+        "a": "Simple documents usually come out very close. Complex layouts like columns, text boxes and wrapped images are simplified."
+      },
+      {
+        "q": "Which file types are supported?",
+        "a": ".docx and .txt files. Convert older .doc files to .docx before using the tool."
+      },
+      {
+        "q": "Is my document uploaded?",
+        "a": "No. It's read and converted on your device, and the PDF is created locally."
+      }
+    ],
+    "related": [
+      "pdf-to-word",
+      "merge",
+      "protect"
+    ]
+  },
+  {
+    "id": "watermark",
+    "slug": "add-watermark-to-pdf",
+    "h1": "Add a watermark to a PDF",
+    "metaTitle": "Add Watermark to PDF Online, Free | {{brand}}",
+    "metaDescription": "Stamp text such as DRAFT or CONFIDENTIAL across PDF pages. Set size, colour, opacity and placement: diagonal, centred or tiled, on all pages or a range.",
+    "tagline": "Label a document as a draft, a copy or confidential before you share it.",
+    "intro": [
+      "A watermark tells readers what a document is before they read a word of it: a draft that isn't final, a sample that isn't for reuse, a copy sent to one particular person. Add watermark stamps your text across the pages, and you control how bold or subtle it looks with size, colour and opacity.",
+      "Place the text diagonally across the page, centred, or tiled in a repeating pattern that's harder to crop out. Apply it to every page or only a range, such as everything after the cover. The watermark is added on your device, so confidential drafts aren't uploaded."
+    ],
+    "steps": [
+      "Choose the PDF.",
+      "Type the watermark text and set its size, colour and opacity.",
+      "Choose a diagonal, centred or tiled layout, and optionally limit it to certain pages (for example 1-3, 5).",
+      "Press Add watermark and download the watermarked PDF."
+    ],
+    "features": [
+      {
+        "title": "Full styling control",
+        "text": "Adjust font size, pick any colour, and set opacity so the mark is clearly visible without hiding the content beneath it."
+      },
+      {
+        "title": "Three layouts",
+        "text": "Diagonal for the classic look, centred for a single clear label, or tiled to cover the whole page."
+      },
+      {
+        "title": "Page ranges",
+        "text": "Watermark the whole document or only selected pages."
+      },
+      {
+        "title": "Processed locally",
+        "text": "Your document is stamped in the browser, with no copy sent anywhere."
+      }
+    ],
+    "tips": [
+      "An opacity between 15% and 30% usually keeps body text readable while the watermark stays obvious.",
+      "Tiled watermarks are the hardest to remove by cropping, which suits samples and review copies.",
+      "A watermark discourages misuse but isn't a security control; protect the file with a password if access must be restricted."
+    ],
+    "faq": [
+      {
+        "q": "Can someone remove the watermark?",
+        "a": "A determined person with PDF editing software may be able to. Watermarks signal ownership and status; they don't make a file tamper-proof."
+      },
+      {
+        "q": "Can I use an image or logo as a watermark?",
+        "a": "This tool adds text watermarks. To place a logo, use Edit PDF to insert an image on the pages."
+      },
+      {
+        "q": "Can I skip the cover page?",
+        "a": "Yes. Set a page range that starts from page 2."
+      },
+      {
+        "q": "Is the document uploaded?",
+        "a": "No. The watermark is applied in your browser and the file stays on your device."
+      }
+    ],
+    "related": [
+      "page-numbers",
+      "protect",
+      "flatten"
+    ]
+  },
+  {
+    "id": "page-numbers",
+    "slug": "add-page-numbers-to-pdf",
+    "h1": "Add page numbers, headers and footers to a PDF",
+    "metaTitle": "Add Page Numbers to PDF Online, Free | {{brand}}",
+    "metaDescription": "Number PDF pages with formats like Page {n} of {total} in any of 6 positions. Add headers or footers and skip the cover page. Free, done in your browser.",
+    "tagline": "Number your pages and add running headers or footers in a few clicks.",
+    "intro": [
+      "Long reports, merged application packs and printed handouts are much easier to discuss when every page has a number. Add page numbers places them where you want: top or bottom, left, centre or right. Write the format yourself using {n} for the current page and {total} for the page count, so \"Page {n} of {total}\" becomes \"Page 3 of 12\".",
+      "The same tool adds header and footer text, such as a document title, a case reference or a company name. You can skip the cover page so numbering begins where the content does. The pages are stamped inside your browser, and nothing is uploaded."
+    ],
+    "steps": [
+      "Choose the PDF.",
+      "Pick a number format such as \"Page 1 of 10\", or write your own header or footer text.",
+      "Choose one of six positions, the starting number, and whether to skip the cover page.",
+      "Press Add page numbers and download the numbered PDF."
+    ],
+    "features": [
+      {
+        "title": "Flexible placeholders",
+        "text": "{n} inserts the current page number and {total} the number of pages, inside any wording you like."
+      },
+      {
+        "title": "Six positions",
+        "text": "Top left, top centre, top right, bottom left, bottom centre or bottom right."
+      },
+      {
+        "title": "Headers and footers",
+        "text": "Add a title, reference number or confidentiality line that repeats on every page."
+      },
+      {
+        "title": "Skip the cover",
+        "text": "Leave the title page clean while the rest of the document is numbered."
+      }
+    ],
+    "tips": [
+      "Merge all your files first, then number them, so the sequence runs across the whole pack.",
+      "Bottom centre or bottom right is the most common placement and avoids clashing with existing headers.",
+      "Check pages with content close to the edge; a number placed in the margin can overlap text that runs very near it."
+    ],
+    "faq": [
+      {
+        "q": "How do I write \"Page 1 of 10\"?",
+        "a": "Type Page {n} of {total} as the format. {n} and {total} are replaced with real numbers on each page."
+      },
+      {
+        "q": "Can I start numbering after the cover?",
+        "a": "Yes. Turn on the option to skip the cover page."
+      },
+      {
+        "q": "Will numbers cover existing text?",
+        "a": "They're placed in the chosen corner or edge. If your pages have content in that spot, pick a different position."
+      },
+      {
+        "q": "Is my file processed online?",
+        "a": "Only in the sense that it happens in your web browser. The PDF itself isn't uploaded to any server."
+      }
+    ],
+    "related": [
+      "watermark",
+      "merge",
+      "organize"
+    ]
+  },
+  {
+    "id": "protect",
+    "slug": "protect-pdf",
+    "h1": "Password-protect a PDF with AES-256 encryption",
+    "metaTitle": "Protect PDF with a Password, AES-256 | {{brand}}",
+    "metaDescription": "Encrypt a PDF with AES-256 so it needs a password to open, and choose whether printing, copying, editing or form filling is allowed. Done on your device.",
+    "tagline": "Lock a PDF so only people with the password can open it.",
+    "intro": [
+      "Emailing a payslip, a medical report or a signed contract means trusting every inbox and server it passes through. Protect PDF encrypts the document with AES-256, a strong, widely used encryption standard, so the file can't be opened without the password you set. Send the password separately, for example by text message or phone call.",
+      "You can also set permissions that ask PDF readers to restrict printing, copying text, editing and filling forms, which is useful when you want people to read a document but not reuse it. Encryption happens in your browser, so the unprotected document and the password are never sent to us."
+    ],
+    "steps": [
+      "Choose the PDF you want to protect.",
+      "Enter a password and confirm it.",
+      "Choose which actions to allow: printing, copying, editing and form filling.",
+      "Press Protect PDF and download the encrypted PDF."
+    ],
+    "features": [
+      {
+        "title": "AES-256 encryption",
+        "text": "The document's contents are encrypted, not merely hidden, so the password is needed to read it."
+      },
+      {
+        "title": "Permission settings",
+        "text": "Allow or restrict printing, copying, editing and form filling for people who open the file."
+      },
+      {
+        "title": "Works with standard readers",
+        "text": "Protected files open in common PDF readers, which prompt for the password."
+      },
+      {
+        "title": "Password stays with you",
+        "text": "Encryption runs locally, so neither the file nor the password is transmitted."
+      }
+    ],
+    "tips": [
+      "Use a long password, ideally a phrase of several unrelated words. Short or common passwords can be guessed.",
+      "Store the password somewhere safe. If it's forgotten, {{brand}} can't recover it and neither can anyone else.",
+      "Permission restrictions are respected by well-behaved PDF readers but can be ignored by some software. Rely on the open password for real protection."
+    ],
+    "faq": [
+      {
+        "q": "What if I forget the password?",
+        "a": "It can't be recovered. We never see it, and AES-256 is designed so the file can't practically be opened without it. Keep an unprotected copy somewhere safe if you might need it."
+      },
+      {
+        "q": "How strong is AES-256?",
+        "a": "It's a modern encryption standard used widely for sensitive data. In practice, the weak point is usually the password, so choose a long one."
+      },
+      {
+        "q": "Do permissions stop all copying or printing?",
+        "a": "Not completely. Most readers honour them, but some tools ignore them; only the open password truly controls who can read the file."
+      },
+      {
+        "q": "Is my password sent anywhere?",
+        "a": "No. The file is encrypted in your browser and the password never leaves your device."
+      }
+    ],
+    "related": [
+      "unlock",
+      "watermark",
+      "flatten"
+    ]
+  },
+  {
+    "id": "unlock",
+    "slug": "unlock-pdf",
+    "h1": "Unlock a PDF by removing a password you know",
+    "metaTitle": "Unlock PDF: Remove a Known Password | {{brand}}",
+    "metaDescription": "Remove the password from a PDF you're allowed to open, so you don't have to type it every time. You must know the password. Decrypted in your browser.",
+    "tagline": "Stop typing the same password every time you open your own document.",
+    "intro": [
+      "Banks, phone companies and payroll systems often send statements as password-protected PDFs. That's sensible in transit, but tiresome when you're filing them or need to merge them into one document. Unlock PDF removes the password from a file so it opens directly, provided you enter the correct password first.",
+      "This is not a password-cracking tool: it can't open a file whose password you don't know. Please use it only for documents you own or have permission to unlock. Decryption takes place in your browser, so the file and the password stay on your device."
+    ],
+    "steps": [
+      "Choose the password-protected PDF.",
+      "Enter the password you were given.",
+      "Press Unlock PDF.",
+      "Download the unlocked copy and store it somewhere secure."
+    ],
+    "features": [
+      {
+        "title": "Removes the open password",
+        "text": "The saved copy opens without a prompt, which makes it easier to merge, split, edit or archive."
+      },
+      {
+        "title": "Requires the real password",
+        "text": "The tool decrypts files using the password you provide; it doesn't guess or bypass passwords."
+      },
+      {
+        "title": "Local decryption",
+        "text": "Your password and document are processed in the browser and never transmitted."
+      },
+      {
+        "title": "Ready for other tools",
+        "text": "Once unlocked, the file can go straight into Merge, Split, Compress or Edit PDF."
+      }
+    ],
+    "tips": [
+      "An unlocked copy is no longer protected. Keep it in a secure place, especially if it contains financial or personal details.",
+      "If you need to send the document on, consider re-protecting it with your own password using Protect PDF.",
+      "Check the sender's terms before removing protection from documents that belong to someone else."
+    ],
+    "faq": [
+      {
+        "q": "Can it unlock a PDF if I've forgotten the password?",
+        "a": "No. You must enter the correct password; the tool doesn't crack or bypass passwords."
+      },
+      {
+        "q": "Is it legal to unlock a PDF?",
+        "a": "The tool is meant for your own documents or ones you have permission to change. Using it on files you don't have rights to is against our terms."
+      },
+      {
+        "q": "Is my password safe?",
+        "a": "Yes. It's used only in your browser to decrypt the file and is never sent to a server."
+      },
+      {
+        "q": "Does unlocking change the content?",
+        "a": "No. Pages, text and images remain the same; only the encryption is removed."
+      }
+    ],
+    "related": [
+      "protect",
+      "merge",
+      "edit"
+    ]
+  },
+  {
+    "id": "flatten",
+    "slug": "flatten-pdf",
+    "h1": "Flatten a PDF to make form fields permanent",
+    "metaTitle": "Flatten PDF Form Fields Online, Free | {{brand}}",
+    "metaDescription": "Turn filled PDF form fields into fixed page content so answers can't be changed and look the same in every viewer. Free, private, done in your browser.",
+    "tagline": "Lock in the answers on a completed form before you send it.",
+    "intro": [
+      "A filled PDF form still contains live fields, and whoever opens it can click in and change the values. Fields can also display differently between viewers, and some phone apps don't show them at all. Flattening converts the fields and their current values into ordinary page content, so what you see is fixed in place.",
+      "Flatten before you submit a completed application, archive a signed agreement, or print a form from software that drops field values. The conversion is done inside your browser, so the names, addresses and other personal details you've typed into the form are never uploaded."
+    ],
+    "steps": [
+      "Choose the filled PDF form.",
+      "Check the preview to make sure every answer is correct and complete.",
+      "Press Flatten PDF.",
+      "Download the flattened PDF."
+    ],
+    "features": [
+      {
+        "title": "Answers become part of the page",
+        "text": "Text fields, ticked checkboxes, chosen radio buttons and dropdown selections are turned into static content."
+      },
+      {
+        "title": "Consistent display",
+        "text": "Flattened forms look the same in browsers, phone apps and desktop readers, and print reliably."
+      },
+      {
+        "title": "Harder to change accidentally",
+        "text": "Once flattened, values can't be edited by clicking into a field."
+      },
+      {
+        "title": "Private processing",
+        "text": "Completed forms often contain personal information, and here they never leave your device."
+      }
+    ],
+    "tips": [
+      "Flattening is one-way. Keep the unflattened copy if you might need to update an answer later, because the fields can't be brought back.",
+      "Don't flatten forms that an organisation will process automatically; they may need the live field data.",
+      "You can fill and flatten in one go with Fill PDF form, which offers flattening as an option."
+    ],
+    "faq": [
+      {
+        "q": "What does flattening a PDF mean?",
+        "a": "It turns interactive elements such as form fields into regular page content, so they're no longer editable as fields."
+      },
+      {
+        "q": "Can I unflatten a PDF?",
+        "a": "No. Once the fields are merged into the page they can't be restored, so keep an original copy."
+      },
+      {
+        "q": "Does flattening make a PDF tamper-proof?",
+        "a": "No. It prevents casual changes to form fields, but the page can still be edited with PDF software. Use Protect PDF for access control."
+      },
+      {
+        "q": "Is my form uploaded?",
+        "a": "No. Flattening happens in your browser."
+      }
+    ],
+    "related": [
+      "fill",
+      "sign",
+      "protect"
+    ]
+  },
+  {
+    "id": "metadata",
+    "slug": "edit-pdf-metadata",
+    "h1": "Edit PDF metadata: title, author, subject and keywords",
+    "metaTitle": "Edit PDF Metadata: Title & Author | {{brand}}",
+    "metaDescription": "View and change a PDF's title, author, subject and keywords. Fix the title shown in browser tabs or remove an old author name. Free, done in your browser.",
+    "tagline": "Change the hidden details a PDF carries about itself.",
+    "intro": [
+      "Every PDF can store document properties alongside its pages: a title, an author, a subject and keywords. They're easy to forget, yet they show up in places that matter. Browsers often display the title in the tab instead of the file name, and anyone can see the author field in their reader's document properties.",
+      "A file built from an old template may still carry a former colleague's name or a meaningless title like \"Untitled1\". Edit properties lets you see the current values and replace or clear them before publishing or sending the document. The change is made locally in your browser."
+    ],
+    "steps": [
+      "Choose the PDF.",
+      "Review the current title, author, subject and keywords.",
+      "Edit or clear any of the fields.",
+      "Save and download the updated PDF."
+    ],
+    "features": [
+      {
+        "title": "Four key properties",
+        "text": "Edit the title, author, subject and keywords fields stored in the document."
+      },
+      {
+        "title": "Clear unwanted details",
+        "text": "Remove an outdated author or an internal project name before a document goes public."
+      },
+      {
+        "title": "Better titles in viewers",
+        "text": "A proper title often appears in browser tabs and reader title bars instead of a file name."
+      },
+      {
+        "title": "Content untouched",
+        "text": "Only the properties change; pages, text and images stay exactly as they were."
+      }
+    ],
+    "tips": [
+      "Give documents you publish online a clear, descriptive title, because some viewers display it prominently.",
+      "PDFs can hold other hidden information, such as creation software and dates, that this tool doesn't edit. Bear that in mind for highly sensitive files.",
+      "Keywords are rarely used by search engines today; a clear title and subject are more useful."
+    ],
+    "faq": [
+      {
+        "q": "Where can people see PDF metadata?",
+        "a": "In most PDF readers under document properties, and sometimes in the browser tab or window title when the PDF is opened."
+      },
+      {
+        "q": "Does changing the title rename the file?",
+        "a": "No. The file name and the stored title are separate. Rename the downloaded file on your device if needed."
+      },
+      {
+        "q": "Will this remove all hidden information?",
+        "a": "No. It edits the title, author, subject and keywords. Other technical details, such as the producing software, may remain."
+      },
+      {
+        "q": "Is my PDF uploaded to edit its properties?",
+        "a": "No. The properties are read and rewritten in your browser."
+      }
+    ],
+    "related": [
+      "protect",
+      "edit",
+      "watermark"
+    ]
+  },
+  {
+    "id": "resize-image",
+    "slug": "resize-image",
+    "h1": "Resize an image to any width and height",
+    "metaTitle": "Resize Image: Change Pixel Size Online Free | {{brand}}",
+    "metaDescription": "Resize JPG, PNG and WebP images by exact pixels or by percentage, one at a time or in a batch. Keeps proportions and quality. Free, private, no upload.",
+    "tagline": "Set exact pixel dimensions or scale by percentage, for one image or a whole batch.",
+    "intro": [
+      "Websites, marketplaces and application forms often ask for images of a specific width and height, and phone photos are usually far larger than needed. Resize image lets you type the size you want in pixels, or scale everything by a percentage, and keeps the picture sharp while it shrinks.",
+      "With Keep proportions switched on, the image fits inside the width and height you give without being stretched. Turn it off when a form insists on an exact size. You can add many images at once and download them together as a ZIP."
+    ],
+    "steps": [
+      "Add one or more images: JPG, PNG, WebP, GIF or BMP.",
+      "Choose Pixels and type a width, a height or both, or choose Percent and set the scale.",
+      "Pick the format to save as and the quality.",
+      "Press Resize images and download the results."
+    ],
+    "features": [
+      {
+        "title": "Exact pixels or percent",
+        "text": "Type a width, a height or both, or scale everything by the same percentage, from 5% up to 200%."
+      },
+      {
+        "title": "No stretching",
+        "text": "Keep proportions makes the picture fit inside your box, so faces and logos never look squashed."
+      },
+      {
+        "title": "Sharp downsizing",
+        "text": "Large reductions are done in several smooth steps, which avoids the jagged edges of a single big resize."
+      },
+      {
+        "title": "Batch friendly",
+        "text": "Resize a whole folder of product photos in one go and download them as a ZIP."
+      }
+    ],
+    "tips": [
+      "Leave height empty to set only the width; the height follows automatically.",
+      "Enlarging a small image can't add detail. For printing, start from the largest original you have.",
+      "Choose PNG for screenshots and graphics with text, and JPG or WebP for photos."
+    ],
+    "faq": [
+      {
+        "q": "Will resizing reduce the quality?",
+        "a": "Making an image smaller keeps it sharp. Making it much larger than the original will look soft, because the extra detail doesn't exist in the source."
+      },
+      {
+        "q": "Can I resize several images at once?",
+        "a": "Yes. Add as many as you like; each is resized with the same settings and you can download them all as a ZIP."
+      },
+      {
+        "q": "Are my photos uploaded?",
+        "a": "No. Resizing happens in your browser, so your pictures never leave your device."
+      },
+      {
+        "q": "What happens to transparent backgrounds?",
+        "a": "They are kept when you save as PNG or WebP. JPG has no transparency, so transparent areas become white."
+      }
+    ],
+    "related": [
+      "image-kb",
+      "compress-image",
+      "convert-image"
+    ]
+  },
+  {
+    "id": "image-kb",
+    "slug": "resize-image-to-kb",
+    "h1": "Resize an image to 20 KB, 50 KB or any size you need",
+    "metaTitle": "Resize Image to KB: 20KB, 50KB, 100KB Online | {{brand}}",
+    "metaDescription": "Shrink a photo or signature to an exact file size like 20 KB, 50 KB or 100 KB for online forms and applications. Optional exact pixel size. Free and private.",
+    "tagline": "Make a photo, signature or document scan fit an online form's size limit.",
+    "intro": [
+      "Exam portals, job applications, visa forms and bank websites often reject a photo or signature unless it is under a limit such as 20 KB or 50 KB, sometimes at fixed pixel dimensions. Getting there by trial and error is frustrating. Resize image to KB finds the best quality that still fits under the size you enter.",
+      "It first tries to fit your image at its current dimensions by adjusting compression. Only if that isn't enough does it make the picture slightly smaller, step by step, until it fits. If the form demands an exact width and height, enter them and the image is produced at precisely those dimensions."
+    ],
+    "steps": [
+      "Add your photo, signature or scan.",
+      "Pick a preset such as 20 KB or 50 KB, or type the maximum size in KB.",
+      "If the form asks for exact dimensions, enter the width and height in pixels.",
+      "Press Resize to target size and download the file, which will be at or under your limit."
+    ],
+    "features": [
+      {
+        "title": "Best quality under the limit",
+        "text": "The tool searches for the highest quality that still fits, instead of crushing the image more than necessary."
+      },
+      {
+        "title": "Exact dimensions when required",
+        "text": "Enter a width and height when a form specifies them, such as 200 × 230 pixels for a photo."
+      },
+      {
+        "title": "JPG or WebP",
+        "text": "JPG is accepted almost everywhere. WebP gives smaller files where it's allowed."
+      },
+      {
+        "title": "Clear result",
+        "text": "You see the final file size and pixel dimensions before you download."
+      }
+    ],
+    "tips": [
+      "Crop your photo to the face and shoulders first; less background means more quality within the same KB limit.",
+      "Signatures on white paper compress very well; scan or photograph them in good light for the cleanest result.",
+      "If a form says “maximum 50 KB”, choose 48 or 49 KB to leave a safety margin."
+    ],
+    "faq": [
+      {
+        "q": "How do I make a photo exactly 20 KB?",
+        "a": "Choose the 20 KB preset and press Resize to target size. The result will be as close to 20 KB as possible without going over."
+      },
+      {
+        "q": "My form also needs fixed pixel dimensions. Can I set them?",
+        "a": "Yes. Enter both width and height and the image is produced at exactly that size, then compressed to fit your KB limit."
+      },
+      {
+        "q": "Why does the photo look slightly softer?",
+        "a": "Very small size limits leave little room for detail. Cropping away background and using the full KB allowance gives the sharpest result."
+      },
+      {
+        "q": "Is my photo uploaded anywhere?",
+        "a": "No. Everything happens in your browser, which is especially important for ID photos and signatures."
+      }
+    ],
+    "related": [
+      "resize-image",
+      "compress-image",
+      "sign"
+    ]
+  },
+  {
+    "id": "compress-image",
+    "slug": "compress-image",
+    "h1": "Compress images without visible quality loss",
+    "metaTitle": "Compress Image: Reduce JPG, PNG & WebP Size | {{brand}}",
+    "metaDescription": "Make JPG, PNG and WebP images smaller with a quality slider and optional resizing. See how much you saved. Batch friendly, free and fully private.",
+    "tagline": "Shrink photos and graphics for websites, email and messaging, with you in control of quality.",
+    "intro": [
+      "Large images slow down websites, fill up inboxes and hit upload limits. Compress image re-encodes your pictures at the quality you choose and can also cap the longest side, which is where the biggest savings usually come from with phone photos.",
+      "PNG is a lossless format, so keeping it as PNG only helps when you also make it smaller. Converting to WebP or JPG usually cuts the size dramatically. If compressing a file wouldn't make it any smaller, your original is kept."
+    ],
+    "steps": [
+      "Add the images you want to shrink.",
+      "Set the quality slider. 70% is a good starting point for photos.",
+      "Optionally choose a format and a longest-side limit such as 1920 pixels.",
+      "Press Compress images and check the before and after sizes."
+    ],
+    "features": [
+      {
+        "title": "Quality slider",
+        "text": "Choose anywhere from maximum savings to near-original quality."
+      },
+      {
+        "title": "Resize while compressing",
+        "text": "Limit the longest side to 4K, 1920 or 1280 pixels for large savings on camera photos."
+      },
+      {
+        "title": "Never bigger",
+        "text": "If the compressed file would be larger than the original, the original is kept."
+      },
+      {
+        "title": "See your savings",
+        "text": "The total size before and after, and the percentage saved, are shown when it finishes."
+      }
+    ],
+    "tips": [
+      "For websites, 1920 pixels on the longest side at 70–80% quality is usually indistinguishable from the original.",
+      "Use WebP when the place you're uploading accepts it; it is typically smaller than JPG at the same quality.",
+      "Keep screenshots containing text as PNG if they must stay crisp."
+    ],
+    "faq": [
+      {
+        "q": "How much smaller will my images get?",
+        "a": "Phone photos often shrink by 70–90% when resized to 1920 pixels and saved at 70% quality. Images that are already compressed shrink less."
+      },
+      {
+        "q": "Why didn't my PNG get smaller?",
+        "a": "PNG doesn't support lossy compression. Choose WebP or JPG, or limit the longest side, to reduce it."
+      },
+      {
+        "q": "Are my images uploaded?",
+        "a": "No. Compression runs in your browser and your pictures stay on your device."
+      },
+      {
+        "q": "Can I compress many images at once?",
+        "a": "Yes. Add as many as you like and download them all together as a ZIP."
+      }
+    ],
+    "related": [
+      "resize-image",
+      "convert-image",
+      "compress"
+    ]
+  },
+  {
+    "id": "convert-image",
+    "slug": "convert-image",
+    "h1": "Convert images between JPG, PNG and WebP",
+    "metaTitle": "Convert Image: JPG to PNG, PNG to JPG, WebP | {{brand}}",
+    "metaDescription": "Convert images to JPG, PNG or WebP, including WebP to JPG and PNG to JPG. Choose quality and a background colour for transparency. Free and private.",
+    "tagline": "Turn any common image into JPG, PNG or WebP in a couple of clicks.",
+    "intro": [
+      "Some sites only accept JPG, some apps save everything as WebP, and design work often needs PNG. Convert image reads JPG, PNG, WebP, GIF and BMP files and saves them in the format you need, one at a time or as a batch.",
+      "JPG has no transparency, so when you convert a transparent PNG or WebP to JPG you can choose the background colour that fills those areas. Converting to PNG is lossless, and JPG and WebP let you set the quality."
+    ],
+    "steps": [
+      "Add the images you want to convert.",
+      "Choose JPG, PNG or WebP.",
+      "Adjust quality, and the background colour for transparent areas if you're converting to JPG.",
+      "Press Convert images and download them."
+    ],
+    "features": [
+      {
+        "title": "Common formats in",
+        "text": "Reads JPG, PNG, WebP, GIF and BMP, and any other format your browser can open."
+      },
+      {
+        "title": "Transparency handled",
+        "text": "Pick the fill colour for transparent areas when saving as JPG, or keep transparency with PNG and WebP."
+      },
+      {
+        "title": "Quality control",
+        "text": "Set JPG and WebP quality to balance file size and detail."
+      },
+      {
+        "title": "Batch conversion",
+        "text": "Convert a whole set of images in one go and download them as a ZIP."
+      }
+    ],
+    "tips": [
+      "Convert WebP images to JPG when an older app or website won't accept them.",
+      "Animated GIFs are converted using their first frame.",
+      "Use PNG for logos and screenshots with sharp edges, and JPG or WebP for photographs."
+    ],
+    "faq": [
+      {
+        "q": "How do I convert WebP to JPG?",
+        "a": "Add the WebP files, choose JPG and press Convert images. Transparent areas are filled with the background colour you pick, white by default."
+      },
+      {
+        "q": "Will converting to PNG make my image bigger?",
+        "a": "Often, yes. PNG is lossless, so photos usually become larger files than JPG or WebP."
+      },
+      {
+        "q": "Are my files uploaded?",
+        "a": "No. Conversion happens entirely in your browser."
+      },
+      {
+        "q": "Can I convert HEIC photos from an iPhone?",
+        "a": "Only if your browser can open HEIC files. If yours can't, set your iPhone camera to “Most Compatible” to save photos as JPG."
+      }
+    ],
+    "related": [
+      "compress-image",
+      "resize-image",
+      "jpg-to-pdf"
+    ]
+  }
+]

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{brand}} — Editor</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="{{themeColor}}">
+<meta name="description" content="{{brand}} editor — edit, sign and convert PDFs in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230E7C66'/><path d='M10 7h9l5 5v13H10z' fill='white'/><path d='M19 7v5h5' fill='%23BDE5DA'/></svg>">
+<link rel="stylesheet" href="/css/app.css">
+<script src="/vendor/pdf-lib.min.js"></script>
+<script src="/vendor/fontkit.umd.min.js"></script>
+<script src="/vendor/jszip.min.js"></script>
+<script src="/vendor/docx.iife.js"></script>
+<script src="/vendor/mammoth.browser.min.js"></script>
+</head>
+<body>
+<div id="app">
+  <aside class="sidebar">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="8" fill="#0E7C66"/><path d="M10 7h9l5 5v13H10z" fill="#fff"/><path d="M19 7v5h5" fill="#BDE5DA"/></svg>
+      <span>{{logoHtml}}</span>
+    </a>
+    <button class="btn primary wide" id="sideUpload">＋ Upload file</button>
+    <nav>
+      <a href="#/dashboard" data-nav="dashboard"><i>▦</i>Dashboard</a>
+      <a href="#/documents" data-nav="documents"><i>🗎</i>My Documents</a>
+      <a href="#/tools" data-nav="tools"><i>⚒</i>All Tools</a>
+    </nav>
+    <div class="side-group">Quick tools</div>
+    <nav class="quick">
+      <a href="#/tool/edit">Edit PDF</a>
+      <a href="#/tool/sign">Sign PDF</a>
+      <a href="#/tool/merge">Merge PDF</a>
+      <a href="#/tool/compress">Compress PDF</a>
+      <a href="#/tool/pdf-to-word">PDF to Word</a>
+    </nav>
+    <div class="side-foot" id="storageInfo"></div>
+  </aside>
+  <main id="view"></main>
+  <nav class="mnav" aria-label="App"><a href="#/dashboard" data-nav="dashboard"><i>▦</i><small>Home</small></a><a href="#/documents" data-nav="documents"><i>🗎</i><small>Files</small></a><button id="mUpload" aria-label="Upload"><i>＋</i><small>Upload</small></button><a href="#/tools" data-nav="tools"><i>⚒</i><small>Tools</small></a><a href="/"><i>⌂</i><small>Site</small></a></nav>
+</div>
+<input type="file" id="globalFile" accept=".pdf,.docx,.txt,.md,.png,.jpg,.jpeg,.webp,.gif,.bmp,application/pdf,image/*" hidden multiple>
+<div id="toasts"></div>
+<div id="modalRoot"></div>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "brand": "Folio PDF",
+  "tagline": "Free, private PDF editor",
+  "siteUrl": "https://www.example.com",
+  "email": "hello@example.com",
+  "policyDate": "14 December 2026",
+  "themeColor": "#0E7C66",
+  "adsense": {
+    "client": "",
+    "slots": { "top": "", "inContent": "", "bottom": "" }
+  }
+}

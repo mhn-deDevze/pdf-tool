@@ -1,0 +1,188 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Arabic probe</title>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../vendor/fontkit.umd.min.js"></script>
+</head><body>
+<pre id="out"></pre>
+<script>
+// Probe how pdf-lib + fontkit handle Arabic. Exposes window.runProbe() for Playwright.
+const STR = 'فاتورة الطاقة الكهربائية ١٢٣';
+const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+
+async function makePdf(fontBytes, subset, variants) {
+  const { PDFDocument, rgb } = PDFLib;
+  const doc = await PDFDocument.create();
+  doc.registerFontkit(fontkit);
+  const font = await doc.embedFont(fontBytes, { subset });
+  const page = doc.addPage([600, 60 + variants.length * 50]);
+  let y = page.getHeight() - 50;
+  for (const [label, text] of variants) {
+    page.drawText(text, { x: 560 - font.widthOfTextAtSize(text, 24), y, size: 24, font, color: rgb(0, 0, 0) });
+    y -= 50;
+  }
+  let saved, err = null;
+  try { saved = await doc.save(); } catch (e) { err = String(e && e.stack || e); }
+  const enc = font.encodeText(STR); // PDFHexString
+  return { subset, err, pdf: saved ? b64(saved) : null, encodeHex: enc.toString() };
+}
+
+// ---------------------------------------------------------------------------
+// WORKING RECIPE: shape with fontkit ourselves, emit one glyph per Tm.
+// pdf-lib's drawText cannot be used for Arabic with Noto Sans Arabic because
+//  (1) GPOS mark offsets (xOffset/yOffset) are ignored -> dots float wrongly,
+//  (2) mark glyphs (dots) are not in cmap -> missing from /W -> default width
+//      1000 -> big gaps, (3) fontkit reverses the WHOLE string for RTL so
+//      digit runs come out backwards, (4) subset:true crashes at save.
+// ---------------------------------------------------------------------------
+const LTR_RUN = /[0-9٠-٩۰-۹A-Za-z][0-9٠-٩۰-۹A-Za-z.,:\/%+\-]*/g;
+// minimal bidi for an RTL paragraph: returns runs in VISUAL order (left->right)
+function bidiRunsRtl(text) {
+  const runs = []; let last = 0, m;
+  LTR_RUN.lastIndex = 0;
+  while ((m = LTR_RUN.exec(text))) {
+    if (m.index > last) runs.push({ text: text.slice(last, m.index), dir: 'rtl' });
+    runs.push({ text: m[0], dir: 'ltr' }); last = m.index + m[0].length;
+  }
+  if (last < text.length) runs.push({ text: text.slice(last), dir: 'rtl' });
+  return runs.reverse(); // RTL paragraph: logical run order reversed visually
+}
+function shapeLine(fk, text) {
+  const out = []; let pen = 0;
+  for (const run of bidiRunsRtl(text)) {
+    // 5th arg forces direction; for 'rtl' fontkit returns glyphs already in visual order
+    const r = fk.layout(run.text, undefined, undefined, undefined, run.dir);
+    r.glyphs.forEach((g, i) => {
+      const p = r.positions[i];
+      out.push({ id: g.id, x: pen + p.xOffset, y: p.yOffset });
+      pen += p.xAdvance;
+    });
+  }
+  return { glyphs: out, advance: pen }; // font units
+}
+// draw logical Arabic text so that its RIGHT edge is at xRight
+function drawArabic(doc, page, pdfFont, fk, text, { xRight, y, size, color = [0, 0, 0] }) {
+  const { PDFOperator, PDFName, PDFHexString, pushGraphicsState, popGraphicsState, beginText, endText,
+    setFontAndSize, setFillingRgbColor, setTextMatrix, showText } = PDFLib;
+  pdfFont.encodeText(text); // lets pdf-lib register the cmap'd glyphs (ToUnicode/widths)
+  const key = page.node.newFontDictionary(pdfFont.name, pdfFont.ref);
+  const s = size / fk.unitsPerEm;
+  const { glyphs, advance } = shapeLine(fk, text);
+  const x0 = xRight - advance * s;
+  const ops = [pushGraphicsState(),
+    PDFOperator.of('BDC', [PDFName.of('Span'), doc.context.obj({ ActualText: PDFHexString.fromText(text) })]),
+    beginText(), setFontAndSize(key, size), setFillingRgbColor(...color)];
+  for (const g of glyphs) {
+    ops.push(setTextMatrix(1, 0, 0, 1, x0 + g.x * s, y + g.y * s));
+    ops.push(showText(PDFHexString.of(g.id.toString(16).padStart(4, '0'))));
+  }
+  ops.push(endText(), PDFOperator.of('EMC'), popGraphicsState());
+  page.pushOperators(...ops);
+  return advance * s;
+}
+window.runRecipe = async function (fontFile = 'NotoSansArabic-Regular.ttf', subset = false) {
+  const bytes = new Uint8Array(await (await fetch('../vendor/fonts/' + fontFile)).arrayBuffer());
+  const fk = fontkit.create(bytes);
+  const doc = await PDFLib.PDFDocument.create();
+  doc.registerFontkit(fontkit);
+  const font = await doc.embedFont(bytes, { subset });
+  const page = doc.addPage([600, 260]);
+  const lines = [STR, 'فاتورة ضريبية مبسطة', 'المبلغ: 1,234.50 ريال', 'لا السَّلَامُ عَلَيْكُمْ'];
+  lines.forEach((t, i) => drawArabic(doc, page, font, fk, t, { xRight: 570, y: 210 - i * 50, size: 24 }));
+  let err = null, pdf = null;
+  try { pdf = b64(await doc.save()); } catch (e) { err = String(e); }
+  return { err, pdf };
+};
+
+// ---------------------------------------------------------------------------
+// ALTERNATIVE RECIPE B: pre-shape to Unicode Presentation Forms-B, then plain drawText.
+// ---------------------------------------------------------------------------
+const PF = (() => { // code -> [isol, fina, init, medi] (0 = form doesn't exist)
+  const m = {}; const dual = (c, b) => (m[c] = [b, b + 1, b + 2, b + 3]); const right = (c, b) => (m[c] = [b, b + 1, 0, 0]);
+  m[0x0621] = [0xFE80, 0, 0, 0];
+  right(0x0622, 0xFE81); right(0x0623, 0xFE83); right(0x0624, 0xFE85); right(0x0625, 0xFE87);
+  dual(0x0626, 0xFE89); right(0x0627, 0xFE8D); dual(0x0628, 0xFE8F); right(0x0629, 0xFE93);
+  for (let c = 0x062A, b = 0xFE95; c <= 0x062E; c++, b += 4) dual(c, b);
+  right(0x062F, 0xFEA9); right(0x0630, 0xFEAB); right(0x0631, 0xFEAD); right(0x0632, 0xFEAF);
+  for (let c = 0x0633, b = 0xFEB1; c <= 0x063A; c++, b += 4) dual(c, b);
+  for (let c = 0x0641, b = 0xFED1; c <= 0x0647; c++, b += 4) dual(c, b);
+  right(0x0648, 0xFEED); m[0x0649] = [0xFEEF, 0xFEF0, 0xFBE8, 0xFBE9]; dual(0x064A, 0xFEF1);
+  dual(0x067E, 0xFB56); dual(0x0686, 0xFB7A); right(0x0698, 0xFB8A); dual(0x06A9, 0xFB8E); dual(0x06AF, 0xFB92); dual(0x06CC, 0xFBFC);
+  return m;
+})();
+const LAMALEF = { 0x0622: 0xFEF5, 0x0623: 0xFEF7, 0x0625: 0xFEF9, 0x0627: 0xFEFB }; // +1 = final
+const isTransparent = (c) => (c >= 0x064B && c <= 0x065F) || c === 0x0670 || (c >= 0x06D6 && c <= 0x06ED);
+const joinsLeft = (c) => c === 0x0640 || (PF[c] && PF[c][2] !== 0); // can connect to the following letter
+const joinsRight = (c) => c === 0x0640 || (PF[c] && PF[c][1] !== 0);
+function toPresentationForms(text) { // logical in, logical out
+  const cps = [...text].map((ch) => ch.codePointAt(0)); const out = [];
+  const prevBase = (i) => { for (let j = i - 1; j >= 0; j--) if (!isTransparent(cps[j])) return cps[j]; return 0; };
+  const nextBase = (i) => { for (let j = i + 1; j < cps.length; j++) if (!isTransparent(cps[j])) return [cps[j], j]; return [0, -1]; };
+  for (let i = 0; i < cps.length; i++) {
+    const c = cps[i];
+    if (!PF[c]) { out.push(c); continue; }
+    const p = prevBase(i), [n, nj] = nextBase(i);
+    const linkPrev = joinsLeft(p) && joinsRight(c);
+    if (c === 0x0644 && LAMALEF[n]) { // lam + alef ligature
+      for (let k = i + 1; k < nj; k++) out.push(cps[k]); // keep harakat on lam
+      out.push(LAMALEF[n] + (linkPrev ? 1 : 0)); i = nj; continue;
+    }
+    const linkNext = joinsLeft(c) && n && joinsRight(n);
+    const f = PF[c]; const form = linkPrev && linkNext ? f[3] : linkPrev ? f[1] : linkNext ? f[2] : f[0];
+    out.push(form || f[0]);
+  }
+  return String.fromCodePoint(...out);
+}
+// pdf-lib/fontkit reverse the whole (Arabic-script) string, so pre-reverse LTR runs (digits/latin)
+function prepForDrawText(text) {
+  LTR_RUN.lastIndex = 0;
+  return toPresentationForms(text).replace(LTR_RUN, (s) => [...s].reverse().join(''));
+}
+window.runRecipeB = async function (fontFile = 'NotoSansArabic-Regular.ttf', subset = false, features = undefined) {
+  const bytes = new Uint8Array(await (await fetch('../vendor/fonts/' + fontFile)).arrayBuffer());
+  const doc = await PDFLib.PDFDocument.create();
+  doc.registerFontkit(fontkit);
+  const font = await doc.embedFont(bytes, { subset, features });
+  const page = doc.addPage([600, 260]);
+  const lines = [STR, 'فاتورة ضريبية مبسطة', 'المبلغ: 1,234.50 ريال', 'لا السَّلَامُ عَلَيْكُمْ'];
+  const fk = fontkit.create(bytes);
+  const dbg = [];
+  lines.forEach((t, i) => {
+    const s = prepForDrawText(t);
+    dbg.push({ prepared: [...s].map((c) => c.codePointAt(0).toString(16)).join(' '),
+      glyphs: fk.layout(s, features).glyphs.map((g) => g.name).join(' ') });
+    page.drawText(s, { x: 570 - font.widthOfTextAtSize(s, 24), y: 210 - i * 50, size: 24, font });
+  });
+  let err = null, pdf = null;
+  try { pdf = b64(await doc.save()); } catch (e) { err = String(e); }
+  return { err, pdf, dbg };
+};
+
+window.runProbe = async function () {
+  const bytes = new Uint8Array(await (await fetch('../vendor/fonts/NotoSansArabic-Regular.ttf')).arrayBuffer());
+  const fk = fontkit.create(bytes);
+  // direct fontkit layout
+  const run = fk.layout(STR);
+  const glyphs = run.glyphs.map((g, i) => ({ id: g.id, name: g.name, cps: g.codePoints.map(c => c.toString(16)), adv: run.positions[i].xAdvance, dx: run.positions[i].xOffset, dy: run.positions[i].yOffset }));
+  // contextual forms: same letter (ة U+0629, ل U+0644, ا U+0627) in several positions
+  const simple = {};
+  for (const ch of ['ب', 'ل', 'ه', 'ي']) {
+    simple[ch] = {
+      isolated: fk.layout(ch).glyphs.map(g => g.id),
+      initial: fk.layout(ch + 'ب').glyphs.map(g => g.id),
+      medial: fk.layout('ب' + ch + 'ب').glyphs.map(g => g.id),
+      final: fk.layout('ب' + ch).glyphs.map(g => g.id),
+      cmapGlyph: fk.glyphForCodePoint(ch.codePointAt(0)).id,
+    };
+  }
+  const direction = run.direction;
+  const variants = [
+    ['logical', STR],
+    ['logical-digits-only', '١٢٣ 123'],
+    ['lam-alef + harakat', 'لا السَّلَامُ عَلَيْكُمْ'],
+  ];
+  const r1 = await makePdf(bytes, false, variants);
+  const r2 = await makePdf(bytes, true, variants);
+  return { direction, glyphs, simple, results: [r1, r2], str: STR, cps: [...STR].map(c => c.codePointAt(0).toString(16)) };
+};
+</script>
+</body></html>

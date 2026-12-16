@@ -1,0 +1,15 @@
+# build output (node site/build.mjs)
+public/
+
+# local / temporary
+node_modules/
+package-lock.json
+Claude outputs/
+_to_delete/
+*.tgz
+.DS_Store
+
+# personal documents used for testing — never commit
+test/bill.pdf
+test/bill_real.pdf
+test/learned.json
