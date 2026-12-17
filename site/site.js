@@ -43,4 +43,15 @@
     z.addEventListener('dragleave', () => z.classList.remove('over'));
     z.addEventListener('drop', e => { e.preventDefault(); z.classList.remove('over'); go(e.dataTransfer.files); });
   });
+
+  const more = document.querySelector('.show-all');
+  more?.addEventListener('click', () => { document.querySelector('.tools .tgrid').classList.remove('collapsed'); more.hidden = true; });
+  // tool filter chips on the home page (every tool stays in the page for search engines)
+  const chips = document.querySelectorAll('.chip[data-cat]');
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(o => o.setAttribute('aria-pressed', o === c));
+    document.querySelectorAll('.tools .tcard').forEach(t => { t.hidden = c.dataset.cat !== 'all' && t.dataset.cat !== c.dataset.cat; });
+    const g = document.querySelector('.tools .tgrid'); const more = document.querySelector('.show-all');
+    if (c.dataset.cat !== 'all') { g.classList.remove('collapsed'); more.hidden = true; }
+  }));
 })();
