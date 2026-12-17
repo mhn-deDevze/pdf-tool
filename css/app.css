@@ -349,3 +349,7 @@ h2.section a{font-size:13px;color:var(--brand);font-weight:500}
 .fontdlg .fd-status.ok{background:#E8F6EF;border-color:#B5DFC9}
 .fontdlg .fd-list{list-style:none;padding:0;margin:4px 0 0}
 .fontdlg .fd-list li{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}
+/* text toolbar: finishing buttons pinned right; long hints shrink instead of pushing them away */
+.ed-props .tp-actions{position:sticky;right:0;display:inline-flex;gap:8px;padding-left:10px;margin-left:auto;background:linear-gradient(90deg,rgba(251,250,247,0),#FBFAF7 14px);z-index:2}
+.ed-props .hint{max-width:46ch;overflow:hidden;text-overflow:ellipsis;flex-shrink:1}
+@media (max-width:760px){ .ed-props .tp-actions{right:-14px;padding-right:14px;background:linear-gradient(90deg,rgba(251,250,247,0),#FBFAF7 14px)} }

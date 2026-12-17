@@ -2,7 +2,7 @@
 import { pdfjsLib, PDFLib, openPdfJs, store, $, $$, h, esc, toast, download, safeName, modal, confirmBox, hexToRgb, winAnsiSafe, loadPdfLib, pickFiles, promptText, rebuildPageTree, gcPdf } from './lib.js';
 import { signatureDialog } from './signature.js';
 import { BRAND } from './config.js';
-import { analyzePage, applyTextEdits, applyImageEdits, redactImages, imageQuad, blockQuads, redactAreas, setFontResolver, setLearnedGlyphs } from './pdftext.js';
+import { analyzePage, applyTextEdits, applyImageEdits, redactImages, imageQuad, blockQuads, redactAreas, setFontResolver, setLearnedGlyphs, diffRuns } from './pdftext.js';
 import { logicalToVisual, isRtlChar, unshape, hasRtl } from './arabic.js';
 
 const { degrees, StandardFonts, rgb, LineCapStyle, BlendMode } = PDFLib;
@@ -954,6 +954,8 @@ export async function openEditor(root, docId, params) {
     const cover = h('<div class="tcover"></div>');
     Object.assign(cover.style, { left: (box.x - 1.5) * z + 'px', top: (box.y - 1.5) * z + 'px', width: (box.w + 3) * z + 'px', height: (box.h + 3) * z + 'px', background: bg });
     const ta = h('<div class="tedit" spellcheck="false"></div>'); ta.textContent = te.original;
+    // mixed styles (bold words, links, a second font) are shown as they look in the document, and kept
+    if (b.styles && !b.rtl && te.original) { const runs = cur.text == null ? b.runs : cur.runs || diffRuns(b.text, b.runs, cur.text); showRuns(ta, te.original, runs, b); }
     if (b.unknown && !b.mixed && te.original && [...te.original].some(isRtlChar)) te.rtl = true; ta.dir = (te.rtl ?? b.rtl) ? 'rtl' : 'ltr';
     const handle = h('<div class="tmove" title="Drag to move this text (Alt + arrow keys to nudge)">✥</div>');
     te.cover = cover; te.ta = ta; te.handle = handle; te.move = [0, 0];
@@ -1024,7 +1026,26 @@ export async function openEditor(root, docId, params) {
     const [mx, my] = te.move || [0, 0];
     ta.style.top = parseFloat(ta.style.top) + my * z + 'px';
     if (ta.style.left !== 'auto') ta.style.left = parseFloat(ta.style.left) + mx * z + 'px'; else ta.style.right = parseFloat(ta.style.right) - mx * z + 'px';
-    if (te.handle) requestAnimationFrame(() => { if (!ta.isConnected) return; Object.assign(te.handle.style, { left: ta.offsetLeft - 22 + 'px', top: ta.offsetTop - 2 + 'px' }); });
+    if (te.handle) requestAnimationFrame(() => { if (!ta.isConnected) return; const hw = te.handle.offsetWidth || 18; const room = ta.offsetLeft - hw - 4; Object.assign(te.handle.style, room >= 0 ? { left: room + 'px', top: ta.offsetTop - 2 + 'px' } : { left: ta.offsetLeft + 'px', top: ta.offsetTop - hw - 4 + 'px' }); /* never over the text being edited */ });
+  }
+  function showRuns(ta, text, runs, b) {
+    const f0 = b.font; const same = (a, c) => a.every((v, i) => Math.abs(v - c[i]) < 0.02);
+    ta.replaceChildren(...runs.map(([s0, n, si]) => {
+      const S = b.styles[si] || b.styles[0]; const sp = document.createElement('span'); sp.dataset.s = si; sp.textContent = text.slice(s0, s0 + n);
+      if (S.font !== f0) { sp.style.fontFamily = cssFamily(S.font, false); sp.style.fontWeight = S.font.bold ? 700 : 400; sp.style.fontStyle = S.font.italic ? 'italic' : 'normal'; }
+      if (Math.abs(S.size - b.size) > 0.05) sp.style.fontSize = (S.size / b.size).toFixed(3) + 'em';
+      if (!same(S.rgb, b.rgb)) sp.style.color = rgbHex(S.rgb);
+      return sp;
+    }));
+  }
+  // which style each character of the edited text has, from the spans in the edit box (null if it can't be told)
+  function readRuns(ta, text) {
+    const segs = []; const walk = n => { for (const c of n.childNodes) { if (c.nodeType === 3) { const sp = c.parentElement?.closest('[data-s]'); segs.push([c.data, sp && ta.contains(sp) ? +sp.dataset.s : null]); } else if (c.nodeName === 'BR') segs.push(['\n', null]); else walk(c); } };
+    walk(ta);
+    const all = segs.map(x => x[0]).join('').replace(/\u00a0/g, ' ').replace(/\n$/, ''); if (all !== text) return null;
+    const runs = []; let pos = 0, last = segs.find(x => x[1] != null)?.[1] ?? 0;
+    for (const [t, si0] of segs) { const si = si0 ?? last; last = si; const n = Math.min(t.length, text.length - pos); if (n <= 0) continue; const r = runs[runs.length - 1]; if (r && r[2] === si) r[1] += n; else runs.push([pos, n, si]); pos += n; }
+    return runs;
   }
   function closeTextEditor(keepCover) {
     const te = ed.textEditing; if (!te) return; ed.textEditing = null;
@@ -1042,7 +1063,8 @@ export async function openEditor(root, docId, params) {
     if (te.b.unknown && textChanged && dirv !== (te.b.rtl ? 'rtl' : 'ltr')) st.dir = dirv;
     let next = { ...st };
     if (textChanged) next.text = text; else if (cur.text != null) next.text = cur.text;
-    if (next.text === te.b.text && !te.b.unknown) delete next.text; // unchanged words are re-placed as original glyphs
+    if (next.text != null && te.b.styles && !te.b.rtl) { const r = textChanged ? readRuns(te.ta, next.text) : cur.runs; if (r) next.runs = r; else delete next.runs; }
+    if (next.text === te.b.text && !te.b.unknown) { delete next.text; delete next.runs; } // unchanged words are re-placed as original glyphs
     const [ux, uy] = viewDeltaToUser(te.p, ...(te.move || [0, 0]));
     const dx = (cur.dx || 0) + ux, dy = (cur.dy || 0) + uy;
     if (Math.abs(dx) > 0.01 || Math.abs(dy) > 0.01) { next.dx = dx; next.dy = dy; }
@@ -1195,12 +1217,15 @@ export async function openEditor(root, docId, params) {
     }
     else add(`<span class="hint ok">✓ Written with the document's own font</span>`);
     add('<span style="flex:1"></span>');
-    const del = keep(h('<button class="btn small danger">Delete text</button>')); del.onclick = () => { te.ta.textContent = ''; te.forceDelete = true; commitTextEditor(); }; add(del);
-    const cancel = keep(h('<button class="btn small">Cancel</button>')); cancel.onclick = () => closeTextEditor(false); add(cancel);
-    const done = keep(h('<button class="btn small primary">Done</button>')); done.onclick = () => commitTextEditor(); add(done);
+    // the finishing buttons always stay in view at the right, however much else the bar holds
+    const acts = h('<span class="tp-actions"></span>');
+    const del = keep(h('<button class="btn small danger">Delete text</button>')); del.onclick = () => { te.ta.textContent = ''; te.forceDelete = true; commitTextEditor(); };
+    const cancel = keep(h('<button class="btn small">Cancel</button>')); cancel.onclick = () => closeTextEditor(false);
+    const done = keep(h('<button class="btn small primary">Done</button>')); done.onclick = () => commitTextEditor();
+    acts.append(del, cancel, done); add(acts);
   }
   function renderProps() {
-    if (ed.textEditing) return renderTextProps();
+    if (ed.textEditing) { try { return renderTextProps(); } catch (err) { console.error('text toolbar', err); propsEl.replaceChildren(); const te = ed.textEditing; const c = h('<button class="btn small">Cancel</button>'); c.onclick = () => closeTextEditor(false); const d = h('<button class="btn small primary">Done</button>'); d.onclick = () => commitTextEditor(); const sp = h('<span class="tp-actions"></span>'); sp.append(c, d); propsEl.append(h('<span style="flex:1"></span>'), sp); return; } }
     if (ed.imgSel && ed.tool === 'edittext') return renderImageProps();
     const [, o] = ed.sel ? findObj(ed.sel) : [null, null];
     const type = o ? o.type : ed.tool;

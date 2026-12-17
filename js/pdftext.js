@@ -100,6 +100,29 @@ function parseToUnicode(bytes) {
   return map;
 }
 const num = o => o instanceof PDFNumber ? o.asNumber() : undefined;
+// glyph names of a Type 1 font program: decrypt the eexec part and read its CharStrings
+function type1GlyphNames(bytes, len1) {
+  if (!bytes) return null;
+  let st = len1 > 0 && len1 < bytes.length ? len1 : -1;
+  if (st < 0) { const t = new TextDecoder('latin1').decode(bytes.subarray(0, Math.min(bytes.length, 65536))); const k = t.indexOf('eexec'); if (k < 0) return null; st = k + 5; while (st < bytes.length && (bytes[st] === 13 || bytes[st] === 10 || bytes[st] === 32 || bytes[st] === 9)) st++; }
+  let src = bytes.subarray(st);
+  const isHex = [...src.subarray(0, 4)].every(c => /[0-9A-Fa-f]/.test(String.fromCharCode(c)));
+  if (isHex) { const hx = new TextDecoder('latin1').decode(src).replace(/[^0-9A-Fa-f]/g, ''); const o = new Uint8Array(hx.length >> 1); for (let i = 0; i < o.length; i++) o[i] = parseInt(hx.substr(i * 2, 2), 16); src = o; }
+  const d = new Uint8Array(src.length); let r = 55665;
+  for (let i = 0; i < src.length; i++) { const c = src[i]; d[i] = c ^ (r >> 8); r = ((c + r) * 52845 + 22719) & 0xffff; }
+  const txt = new TextDecoder('latin1').decode(d);
+  let p = txt.indexOf('/CharStrings'); if (p < 0) return null;
+  p = txt.indexOf('begin', p); if (p < 0) return null; p += 5;
+  const names = []; const re = /\/([^\s\/\[\]{}()<>%]+)\s+(\d+)\s+(\S+) /y;
+  while (p < txt.length) {
+    while (p < txt.length && /\s/.test(txt[p])) p++;
+    if (txt[p] !== '/') break;
+    re.lastIndex = p; const m = re.exec(txt); if (!m) break;
+    names.push(m[1]); p = re.lastIndex + (+m[2]);
+    const e = txt.slice(p, p + 12).match(/^\s*(ND|\|-|noaccess\s+def|def)/); if (e) p += e[0].length;
+  }
+  return names.length ? names : null;
+}
 function streamBytes(s) { try { return s instanceof PDFRawStream ? decodePDFRawStream(s).decode() : s.getContents ? s.getContents() : null; } catch { return null; } }
 
 export class FontInfo {
@@ -149,6 +172,15 @@ export class FontInfo {
       this.embedded = !!(fd.lookup(N('FontFile')) || fd.lookup(N('FontFile2')) || fd.lookup(N('FontFile3')));
       const ff2 = fd.lookup(N('FontFile2')); if (ff2 instanceof PDFStream) this.ff2 = ff2;
       const ff3 = fd.lookup(N('FontFile3')); if (ff3 instanceof PDFStream && ff3.dict.lookup(N('Subtype'))?.asString?.() === '/OpenType') this.ff2 = ff3;
+      // which glyphs a Type 1 subset really carries (its CharSet, or the names in the font program itself)
+      if (!this.twoByte) { try {
+        const cs = fd.lookup(N('CharSet')); let names = null;
+        if (cs && cs.decodeText) names = cs.decodeText().split('/').filter(Boolean);
+        else if (cs && cs.asString) names = cs.asString().replace(/^[(<]|[)>]$/g, '').split('/').filter(Boolean);
+        const ff1 = fd.lookup(N('FontFile'));
+        if (!names && ff1 instanceof PDFStream) names = type1GlyphNames(streamBytes(ff1), num(ff1.dict.lookup(N('Length1'))) || 0);
+        if (names && names.length) { this.glyphUnis = new Set(); for (const nm of names) { const u = glyphNameToUni(nm); if (u) this.glyphUnis.add(u); } }
+      } catch { } }
     } else { this.ascent = 0.8; this.descent = -0.2; this.flags = 0; this.embedded = false; this.missingWidth = 0; }
     if (this.ascent < 0.3) this.ascent = 0.8; if (this.descent > 0 || this.descent < -0.6) this.descent = -0.2;
     const tu = L('ToUnicode'); if (tu instanceof PDFStream) { const bb = streamBytes(tu); if (bb) this.toUni = parseToUnicode(bb); }
@@ -157,7 +189,7 @@ export class FontInfo {
     this.bold = /bold|black|heavy|semibold|demi/.test(n) || (this.flags & 0x40000) !== 0 || this.fontWeight >= 600;
     this.italic = /italic|oblique/.test(n) || (this.flags & 64) !== 0 || this.italicAngle !== 0;
     this.mono = /courier|mono|consol/.test(n) || (this.flags & 1) !== 0;
-    this.serif = !this.mono && ((/times|serif|georgia|garamond|roman|cambria|minion|book|palatino|baskerville/.test(n) && !/sans/.test(n)) || ((this.flags & 2) !== 0 && !/arial|helvetica|sans|calibri|verdana|tahoma|segoe|roboto|inter/.test(n)));
+    this.serif = !this.mono && ((/times|serif|georgia|garamond|roman|cambria|minion|book|palatino|baskerville|^cm(r|ti|bx|sl|mi|csc)\d|^lm(r|ri|b)|cmu ?serif|nimbus ?rom|termes|pagella|charter|libertin/.test(n) && !/sans/.test(n)) || ((this.flags & 2) !== 0 && !/arial|helvetica|sans|calibri|verdana|tahoma|segoe|roboto|inter/.test(n)));
     this._fk = undefined;
   }
   codes(bytes) { const out = []; if (this.twoByte) { for (let k = 0; k + 1 < bytes.length; k += 2) out.push(bytes[k] << 8 | bytes[k + 1]); } else for (const c of bytes) out.push(c); return out; }
@@ -181,6 +213,7 @@ export class FontInfo {
       const L = learnedGlyphs.get(learnedKey(this.cleanName))?.[code];
       if (L && (!this.widths.size || Math.abs(Math.round(this.width(code) * 1000) - L[1]) <= 1)) return L[0];
     }
+    if (t === '\t' || t === '\u00a0') return ' '; // a space glyph some producers label as a tab / no-break space
     if (t != null) return t;
     if (!this.twoByte) return this.encTable[code] ?? '';
     return '';
@@ -190,7 +223,7 @@ export class FontInfo {
     const rev = new Map();
     // ToUnicode is authoritative when present (subset producers often re-number codes);
     // the base encoding is only trusted for codes ToUnicode doesn't describe.
-    for (const [c, u] of this.toUni) if (u && [...u].length === 1 && (!rev.has(u) || this.observed.has(c))) rev.set(u, c);
+    for (const [c, u0] of this.toUni) { const u = u0 === '\t' || u0 === '\u00a0' ? ' ' : u0; if (u && [...u].length === 1 && (!rev.has(u) || this.observed.has(c))) rev.set(u, c); }
     if (!this.twoByte && this.encTable && (!this.toUni.size || !this.subset)) this.encTable.forEach((u, c) => { if (u && u.length === 1 && !rev.has(u) && !(this.toUni.size && this.toUni.has(c))) rev.set(u, c); });
     return this.rev = rev;
   }
@@ -216,7 +249,7 @@ export class FontInfo {
     if (code == null && ch === ' ') code = rev.get(' ');
     if (code == null) {
       // full (non-subset) TrueType Type0 font: look the glyph up in the font program itself
-      if (this.twoByte && this.identity && !this.subset) { const fk = this.fontkit(); if (fk) { const g = fk.glyphForCodePoint(cp); if (g && g.id) code = g.id; } }
+      if (this.twoByte && this.identity && !this.subset) { const fk = this.fontkit(); if (fk) { try { const g = fk.glyphForCodePoint(cp); if (g && g.id) code = g.id; } catch { } } } // fonts without a character map can't be searched
       if (code == null) return null;
     }
     return this.verify(code, ch);
@@ -226,6 +259,7 @@ export class FontInfo {
     if (this.subtype === 'Type3') { const nm = this.codeName?.get(code); return this.observed.has(code) || (nm && this.charProcs?.has(nm)) ? code : null; }
     if (!this.embedded && !this.twoByte) return code; // viewer supplies the full font
     if (this.observed.has(code)) return code;
+    if (this.glyphUnis && ch.trim() && !this.glyphUnis.has(ch)) return null; // not in this subset
     // embedded fonts are very often subsets even when not marked as such: check the font program
     const fk = this.fontkit();
     if (fk) {
@@ -240,7 +274,7 @@ export class FontInfo {
     if (this.toUni.has(code) && (!this.widths.size || this.widths.has(code) || !this.twoByte)) return code;
     return null;
   }
-  widthOfCode(code) { const w = this.width(code); return this.twoByte && !this.widths.has(code) && this.fontkit() ? (this.fontkit().getGlyph(code).advanceWidth / this.fontkit().unitsPerEm) : w; }
+  widthOfCode(code) { const w = this.width(code); if (!(this.twoByte && !this.widths.has(code) && this.fontkit())) return w; try { return this.fontkit().getGlyph(code).advanceWidth / this.fontkit().unitsPerEm; } catch { return w; } }
 }
 
 // Standard-14 metrics via pdf-lib's built-in AFM data
@@ -405,10 +439,13 @@ function buildBlocks(glyphs, pageIndex) {
   // is only punctuation/digits — those belong to the words around them, not to a box of their own
   const kindOf = gl => { const t = gl.map(g => g.ch || '').join(''); return hasRtl(t) ? 'r' : /\p{L}/u.test(t) ? 'l' : 'n'; };
   info.forEach(si => { si.kind = kindOf(si.sg.glyphs); });
-  const fontsOk = (l, si) => l.fonts.has(si.g0.font) || (Math.abs(l.em - si.em) < 0.15 * l.em && (l.kinds.has('n') && l.kinds.size === 1 || si.kind === 'n' || !l.kinds.has(si.kind) || (l.kinds.has('r') !== (si.kind === 'r'))));
+  const latinish = k => k !== 'r';
+  // bold / italic / link-coloured words inside a Latin sentence share the line (same baseline, touching)
+  const styleRun = (l, si) => latinish(si.kind) && [...l.kinds].every(latinish) && Math.abs(l.base - si.base) < 0.12 * l.em && Math.abs(l.em - si.em) < 0.2 * l.em;
+  const fontsOk = (l, si) => l.fonts.has(si.g0.font) || styleRun(l, si) || (Math.abs(l.em - si.em) < 0.15 * l.em && (l.kinds.has('n') && l.kinds.size === 1 || si.kind === 'n' || !l.kinds.has(si.kind) || (l.kinds.has('r') !== (si.kind === 'r'))));
   const lineGroups = [];
   for (const si of info) {
-    const L = lineGroups.find(l => fontsOk(l, si) && l.g0.stream === si.g0.stream && Math.abs(l.em - si.em) < (l.fonts.has(si.g0.font) ? 0.05 : 0.15) * l.em && Math.abs(l.d[0] - si.d[0]) < 1e-3 && Math.abs(l.d[1] - si.d[1]) < 1e-3 && sameColor(l.g0, si.g0) && Math.abs(l.base - si.base) < 0.25 * l.em && si.a0 - l.a1 < (l.z1 ? 1.6 : 0.8) * l.em && l.a0 - si.a1 < (si.z1 ? 1.6 : 0.8) * l.em);
+    const L = lineGroups.find(l => fontsOk(l, si) && l.g0.stream === si.g0.stream && Math.abs(l.em - si.em) < (l.fonts.has(si.g0.font) ? 0.05 : 0.2) * l.em && Math.abs(l.d[0] - si.d[0]) < 1e-3 && Math.abs(l.d[1] - si.d[1]) < 1e-3 && (sameColor(l.g0, si.g0) || styleRun(l, si)) && Math.abs(l.base - si.base) < 0.25 * l.em && si.a0 - l.a1 < (l.z1 ? 1.6 : 0.8) * l.em && l.a0 - si.a1 < (si.z1 ? 1.6 : 0.8) * l.em);
     if (L) { L.glyphs.push(...si.sg.glyphs); L.kinds.add(si.kind); L.fonts.add(si.g0.font); if (si.a0 < L.a0) { L.a0 = si.a0; L.z0 = si.z0; } if (si.a1 > L.a1) { L.a1 = si.a1; L.z1 = si.z1; } }
     else lineGroups.push({ glyphs: [...si.sg.glyphs], g0: si.g0, d: si.d, base: si.base, a0: si.a0, a1: si.a1, em: si.em, z0: si.z0, z1: si.z1, kinds: new Set([si.kind]), fonts: new Set([si.g0.font]) });
   }
@@ -442,7 +479,8 @@ function buildBlocks(glyphs, pageIndex) {
     // the line's main font: the one most of its letters use (a mixed line may start with "(" in another font)
     const cnt = new Map(); gs.forEach(g => { if (g.ch && /\p{L}/u.test(g.ch)) cnt.set(g.font, (cnt.get(g.font) || 0) + 1); });
     const mainFont = [...cnt.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || g0.font;
-    return { glyphs: gs, visual, text: visual, rtl, mixed: rtl && hasLatin(visual), unknown, font: mainFont, fonts: new Set(gs.map(g => g.font)), size: g0.size, em: g0.G.em, dir: g0.G.dir, m0: g0.m, inv0: inv(g0.m), start: [g0.G.ox, g0.G.oy], end: [gl.G.ox + gl.G.dir[0] * visAdv(gl), gl.G.oy + gl.G.dir[1] * visAdv(gl)], g0, base: L.base };
+    const rgbMain = (gs.find(g => g.font === mainFont && g.ch && /\p{L}/u.test(g.ch)) || g0).rgb;
+    return { glyphs: gs, units, rgbMain, visual, text: visual, rtl, mixed: rtl && hasLatin(visual), unknown, font: mainFont, fonts: new Set(gs.map(g => g.font)), size: g0.size, em: g0.G.em, dir: g0.G.dir, m0: g0.m, inv0: inv(g0.m), start: [g0.G.ox, g0.G.oy], end: [gl.G.ox + gl.G.dir[0] * visAdv(gl), gl.G.oy + gl.G.dir[1] * visAdv(gl)], g0, base: L.base };
   }).filter(l => l.text.trim()).sort((x, y) => (y.base - x.base) || (x.start[0] - y.start[0]));
   // 3b. paragraph direction of each line. Pure Arabic lines read right-to-left. A line that mixes
   //     Arabic and Latin takes the direction of the margin it is aligned to, or else the page's main
@@ -474,15 +512,20 @@ function buildBlocks(glyphs, pageIndex) {
   // 4. merge consecutive lines into paragraphs (same style, aligned edge, regular leading)
   const blocks = [];
   for (const l of lines) {
-    const b = blocks.find(b => { const p = b.lines[b.lines.length - 1]; return p.font === l.font && p.baseRtl === l.baseRtl && !b.closed && Math.abs(p.base - l.base) < 2 * l.em; }) || null;
+    const near = (b, sameFont) => { const p = b.lines[b.lines.length - 1]; return (sameFont ? p.font === l.font : !p.baseRtl && !l.baseRtl && !l.rtl && !p.rtl && Math.abs(p.em - l.em) < 0.05 * p.em) && p.baseRtl === l.baseRtl && !b.closed && Math.abs(p.base - l.base) < 2 * l.em; };
+    const b = blocks.find(b => near(b, true)) || blocks.find(b => near(b, false)) || null; // a line may open in bold (a run-in heading)
     if (b) {
       const p = b.lines[b.lines.length - 1]; const f0 = b.lines[0];
       const rel = apply(f0.inv0, l.start[0], l.start[1]), relP = apply(f0.inv0, p.start[0], p.start[1]);
       const relE = apply(f0.inv0, l.end[0], l.end[1]), relPE = apply(f0.inv0, p.end[0], p.end[1]);
       const lead = relP[1] - rel[1];
-      const sameStyle = sameColor(l.g0, p.g0) && Math.abs(l.em - p.em) < 0.05 * p.em && Math.abs(l.dir[0] - p.dir[0]) < 1e-3 && l.g0.stream === p.g0.stream;
+      const sameStyle = sameColor({ rgb: l.rgbMain }, { rgb: p.rgbMain }) && Math.abs(l.em - p.em) < 0.05 * p.em && Math.abs(l.dir[0] - p.dir[0]) < 1e-3 && l.g0.stream === p.g0.stream;
       const firstLead = b.lines.length > 1 ? b.lead : null;
-      const aligned = l.baseRtl ? Math.abs(relE[0] - relPE[0]) < 0.6 * l.size : Math.abs(rel[0] - apply(f0.inv0, f0.start[0], f0.start[1])[0]) < 0.5 * l.size;
+      const x0 = apply(f0.inv0, f0.start[0], f0.start[1])[0];
+      const sameLeft = b.lines.length > 1 ? Math.abs(rel[0] - apply(f0.inv0, b.lines[1].start[0], b.lines[1].start[1])[0]) < 0.5 * l.size : false;
+      // a first-line indent: the second line starts a little left of the first, and the first reaches the right edge
+      const indent = !l.baseRtl && b.lines.length === 1 && rel[0] < x0 - 0.5 * l.size && rel[0] > x0 - 4.5 * l.size && relE[0] <= relPE[0] + 0.6 * l.size;
+      const aligned = l.baseRtl ? Math.abs(relE[0] - relPE[0]) < 0.6 * l.size : Math.abs(rel[0] - x0) < 0.5 * l.size || sameLeft || indent;
       const prevLen = Math.hypot(p.end[0] - p.start[0], p.end[1] - p.start[1]), maxLen = Math.max(...b.lines.map(x => Math.hypot(x.end[0] - x.start[0], x.end[1] - x.start[1])));
       if (sameStyle && aligned && lead > l.size * 0.95 && lead < l.size * 1.6 && (firstLead == null || Math.abs(lead - firstLead) < 0.15 * l.size) && prevLen > maxLen * 0.6 && prevLen > 14 * l.em && /\p{L}/u.test(p.text) && !/[:]$/.test(p.text.trim()) && !hardBreak(p, l)) {
         b.lines.push(l); b.lead ??= lead; continue;
@@ -498,7 +541,8 @@ function buildBlocks(glyphs, pageIndex) {
     b.unknown = b.lines.reduce((a, l) => a + l.unknown, 0);
     b.text = b.lines.map(l => l.text.trim()).reduce((acc, t) => !acc ? t : /-$/.test(acc) ? acc + t : acc + ' ' + t, '');
     b.multi = b.lines.length > 1;
-    b.rgb = g.rgb; b.lead = b.lead || l0.size * 1.2;
+    b.rgb = l0.rgbMain || g.rgb; b.lead = b.lead || l0.size * 1.2;
+    blockRuns(b);
     const xs = b.lines.map(l => [apply(l0.inv0, l.start[0], l.start[1])[0], apply(l0.inv0, l.end[0], l.end[1])[0]]);
     b.left = Math.min(0, ...xs.map(x => x[0])); b.right = Math.max(...xs.map(x => x[1]));
     b.width = b.right - b.left;
@@ -510,8 +554,12 @@ function buildBlocks(glyphs, pageIndex) {
   blocks.forEach(b => {
     if (!horiz(b.lines[0])) return;
     const others = blocks.filter(o => o !== b && horiz(o.lines[0]));
-    const L = others.filter(o => Math.abs(o.x0 - b.x0) < 1.5).length, R = others.filter(o => Math.abs(o.x1 - b.x1) < 1.5).length;
-    if (L !== R) b.anchor = L > R ? 'left' : 'right';
+    // an edge shared with text of the other direction says nothing (Arabic lines naturally end on the right)
+    const L = others.filter(o => Math.abs(o.x0 - b.x0) < 1.5 && (!b.rtl || o.rtl || b.rtl === o.rtl)).length, R = others.filter(o => Math.abs(o.x1 - b.x1) < 1.5 && (b.rtl || !o.rtl)).length;
+    // a single shared edge is often coincidence: ask for real evidence before growing text against its reading direction
+    const numeric = /^[\s\d.,:%$€£¥+\-()\/]+$|^[A-Z]{3}\s?[\d.,]+$|^[\d.,]+\s?[A-Z]{3}$/.test(b.text.trim());
+    if (b.rtl) { if (L > R && (L >= 2 || numeric)) b.anchor = 'left'; else if (R > L) b.anchor = 'right'; }
+    else if (R > L && (R >= 2 || numeric)) b.anchor = 'right'; else if (L > R) b.anchor = 'left';
   });
   return blocks;
 }
@@ -569,6 +617,46 @@ function rewriteShow(o, removeSet, glyphsOfOp) {
   return arr;
 }
 
+// The styles (font, size, colour) used inside a left-to-right block and which characters of b.text use
+// each: b.styles = [{ font, size, rgb, g }], b.runs = [[start, length, styleIndex], …] (UTF-16 offsets)
+const styleKey = g => `${g.font.key}|${g.size.toFixed(2)}|${g.rgb.map(v => v.toFixed(2)).join(',')}|${g.Tr || 0}`;
+function blockRuns(b) {
+  if (b.lines.some(l => l.rtl || l.unknown)) return;
+  const keys = new Map(); const styles = []; const per = []; let text = '';
+  const styleOf = g => { const k = styleKey(g); if (!keys.has(k)) { keys.set(k, styles.length); styles.push({ font: g.font, size: g.size, rgb: g.rgb, g }); } return keys.get(k); };
+  const cg = [], cl = [], lineStart = [];
+  b.lines.forEach((l, li) => {
+    const chars = []; let last = null;
+    for (const u of l.units) { const si = u.g ? styleOf(u.g) : last; const cs = [...u.ch]; cs.forEach((c, k) => chars.push([c, si ?? 0, u.g && k === 0 ? u.g : null])); if (u.g) last = si; }
+    while (chars.length && !chars[0][0].trim()) chars.shift(); while (chars.length && !chars[chars.length - 1][0].trim()) chars.pop();
+    if (li && text) { if (/-$/.test(text)) { } else { text += ' '; per.push(per[per.length - 1] ?? 0); cg.push(null); cl.push(li - 1); } }
+    lineStart[li] = text.length;
+    for (const [c, si, g] of chars) { text += c; for (let k = 0; k < c.length; k++) { per.push(si); cg.push(k === 0 ? g : null); cl.push(li); } }
+  });
+  if (text !== b.text) return; // text we can't map character by character
+  const runs = []; per.forEach((si, i) => { const r = runs[runs.length - 1]; if (r && r[2] === si) r[1]++; else runs.push([i, 1, si]); });
+  b.styles = styles; b.runs = runs; b.cg = cg; b.cl = cl; b.lineStart = lineStart; b.mixedStyle = styles.length > 1;
+  // justified paragraph: every line but the last reaches the right edge
+  if (b.lines.length > 1) {
+    const inv0 = b.lines[0].inv0; const ends = b.lines.map(l => apply(inv0, l.end[0], l.end[1])[0]); const R = Math.max(...ends);
+    b.justified = ends.slice(0, -1).every(x => R - x < 0.6 * b.lines[0].size) && R - ends[ends.length - 1] > 1.5 * b.lines[0].size;
+  }
+}
+// map new text onto the old text's styles: unchanged beginning and end keep theirs, typed text takes the style before it
+export function diffRuns(oldText, oldRuns, newText) {
+  const per = []; for (const [s0, n, si] of oldRuns) for (let k = 0; k < n; k++) per[s0 + k] = si;
+  let a = 0; while (a < oldText.length && a < newText.length && oldText[a] === newText[a]) a++;
+  let z = 0; while (z < oldText.length - a && z < newText.length - a && oldText[oldText.length - 1 - z] === newText[newText.length - 1 - z]) z++;
+  const out = [];
+  for (let i = 0; i < newText.length; i++) {
+    let si;
+    if (i < a) si = per[i]; else if (i >= newText.length - z) si = per[oldText.length - (newText.length - i)];
+    else si = a > 0 ? per[a - 1] : per[oldText.length - z] ?? per[0];
+    out.push(si ?? 0);
+  }
+  const runs = []; out.forEach((si, i) => { const r = runs[runs.length - 1]; if (r && r[2] === si) r[1]++; else runs.push([i, 1, si]); });
+  return runs;
+}
 function wrapText(text, measure, maxW) {
   const out = [];
   for (const para of text.split('\n')) {
@@ -644,18 +732,18 @@ export async function applyTextEdits(doc, edits, analyses) {
       // (same font program, same codes, same spacing) — works even for fonts that hide their letters.
       if ((e.text == null || e.text === b.text) && e.font == null && e.bold == null && e.italic == null) {
         const k = (e.size || b.size) / b.size; const [bx, by] = b.lines[0].start;
-        let nm = null;
-        if (!g0.xobj && g0.fontName) nm = g0.fontName;
-        else if (f.ref) nm = fontNames.get(f.ref.tag) || fontNames.set(f.ref.tag, page.node.newFontDictionary('Folio' + (f.cleanName.replace(/[^A-Za-z0-9]/g, '') || 'F'), f.ref).asString().slice(1)).get(f.ref.tag);
-        if (nm) {
+        const nameOf = g => !g.xobj && g.fontName ? g.fontName : g.font.ref ? (fontNames.get(g.font.ref.tag) || fontNames.set(g.font.ref.tag, page.node.newFontDictionary('Folio' + (g.font.cleanName.replace(/[^A-Za-z0-9]/g, '') || 'F'), g.font.ref).asString().slice(1)).get(g.font.ref.tag)) : null;
+        const nm = nameOf(g0);
+        if (nm && b.lines.every(l => l.glyphs.every(nameOf))) {
           add += `\nq\nBT\n${(e.color || null) ? e.color.map(fmt).join(' ') + ' rg' : g0.fill && !g0.xobj && !g0.fillCS ? (() => { const a = g0.fill.args.map(x => fmt(x.v)).join(' '); return a + ' ' + g0.fill.op; })() : (g0.rgb || [0, 0, 0]).map(fmt).join(' ') + ' rg'}\n`;
           if (g0.Tr && g0.Tr !== 3) add += `${g0.Tr} Tr\n`;
-          let cur = null;
+          let cur = null, curCol = null;
           for (const l of b.lines) for (const g of l.glyphs) {
-            const st = `/${nm} ${fmt(g.size)} Tf ${fmt(g.Th * 100)} Tz ${fmt(g.Ts)} Ts`;
+            if (!e.color && b.styles) { const c = g.rgb.map(fmt).join(' ') + ' rg'; if (c !== curCol) { add += c + '\n'; curCol = c; } }
+            const st = `/${nameOf(g)} ${fmt(g.size)} Tf ${fmt(g.Th * 100)} Tz ${fmt(g.Ts)} Ts`;
             if (st !== cur) { add += st + '\n'; cur = st; }
             const m = g.m; const tm = [m[0] * k, m[1] * k, m[2] * k, m[3] * k, bx + (m[4] - bx) * k + ox, by + (m[5] - by) * k + oy];
-            add += `${tm.map(fmt).join(' ')} Tm ${hex(f.twoByte ? [g.code >> 8, g.code & 255] : [g.code])} Tj\n`;
+            add += `${tm.map(fmt).join(' ')} Tm ${hex(g.font.twoByte ? [g.code >> 8, g.code & 255] : [g.code])} Tj\n`;
           }
           add += 'ET\nQ\n';
           continue;
@@ -663,6 +751,7 @@ export async function applyTextEdits(doc, edits, analyses) {
       }
       const text = (e.text ?? b.text).replace(/\r/g, '');
       if (!text.trim()) continue;
+      if (b.styles && !e.dir && !hasRtl(text) && (e.font == null || e.font === 'original')) { add += await writeStyled(doc, page, b, e, text, fontNames, stdFonts, report); continue; }
       const size = e.size || b.size; const useOrig = (e.font || 'original') === 'original' && e.bold == null && e.italic == null;
       // font resources on the page for the original font (needed when the text came from a form XObject or different resource name)
       let origName = null;
@@ -795,6 +884,217 @@ export async function applyTextEdits(doc, edits, analyses) {
     writeRemovals(doc, page, an, blocks.flatMap(b => b.lines.flatMap(l => l.glyphs)), add);
   }
   return report;
+}
+
+/* Left-to-right text whose block mixes styles (bold words, links, a second font): every character is
+   drawn in its run's own font, size and colour; text wraps to the paragraph's width. */
+async function writeStyled(doc, page, b, e, text, fontNames, stdFonts, report) {
+  // the document's natural word gap (in em), measured where it left gaps instead of space characters
+  let natSpace = 0.3;
+  if (b.cg) {
+    const gaps = []; const last = []; const nl = b.lines.length - 1;
+    for (let i = 1; i < b.text.length - 1; i++) {
+      if (b.text[i] !== ' ' || b.cg[i]) continue; const p = b.cg[i - 1], q = b.cg[i + 1];
+      if (!p || !q || b.cl[i - 1] !== b.cl[i + 1] || !p.G || !q.G || !(p.G.advU > 0)) continue;
+      const w = p.font.width(p.code); if (!(w > 0)) continue;
+      const ex = p.G.ox + p.G.dir[0] * p.G.advU, ey = p.G.oy + p.G.dir[1] * p.G.advU;
+      const em = Math.hypot(q.G.ox - ex, q.G.oy - ey) / p.G.advU * w * (p.size ? 1 : 1);
+      if (em > 0.05 && em < 1.5) (b.cl[i] === nl ? last : gaps).push(em);
+    }
+    const med = v => v.sort((x, y) => x - y)[v.length >> 1];
+    const v = last.length ? med(last) : gaps.length ? med(gaps) : 0.3;
+    natSpace = Math.min(0.5, Math.max(0.2, v));
+  }
+  const k = e.size ? e.size / b.size : 1;
+  const runs = e.runs && e.runs.reduce((a, r) => a + r[1], 0) === text.length ? e.runs : diffRuns(b.text, b.runs, text);
+  const ctxs = [];
+  const ctxFor = async si => {
+    if (ctxs[si]) return ctxs[si];
+    const S = b.styles[si] || b.styles[0]; const f = S.font, g = S.g; const size = S.size * k;
+    const bold = e.bold ?? null, italic = e.italic ?? null; const useOrig = bold == null && italic == null;
+    let origName = null;
+    if (useOrig && !g.xobj && g.fontName) origName = g.fontName;
+    else if (useOrig && f.ref) origName = fontNames.get(f.ref.tag) || fontNames.set(f.ref.tag, page.node.newFontDictionary('Folio' + (f.cleanName.replace(/[^A-Za-z0-9]/g, '') || 'F'), f.ref).asString().slice(1)).get(f.ref.tag);
+    const fbKey = fallbackKey(f, { bold: bold ?? undefined, italic: italic ?? undefined });
+    if (!stdFonts[fbKey]) stdFonts[fbKey] = { font: await doc.embedFont(StandardFonts[fbKey]) };
+    const std = stdFonts[fbKey]; std.name = fontNames.get(std.font.ref.tag) || fontNames.set(std.font.ref.tag, page.node.newFontDictionary('Folio' + fbKey, std.font.ref).asString().slice(1)).get(std.font.ref.tag);
+    std.cs ||= new Set(std.font.getCharacterSet());
+    let uni = null, preferLib = /^(Liberation(Sans|Serif|Mono)|Arimo|Tinos|Cousine)/i.test(f.cleanName);
+    if (useOrig) { const src = await resolveFont(f, { bold: f.bold, arabic: false }); if (src?.exact) { uni = await embedSource(doc, src, page, fontNames); preferLib = true; } }
+    const need = [...text].some(ch => ch.trim() && !(useOrig && origName && f.encode(ch) != null) && (preferLib || !std.cs.has(ch.codePointAt(0))));
+    if (!uni && need) uni = await getUnicodeFont(doc, fbKey, page, fontNames);
+    const Th = g.Th, Tc = g.Tc * k, Tw = g.Tw * k; const missing = new Set(); const cache = new Map();
+    const info = ch => {
+      if (cache.has(ch)) return cache.get(ch); let r, c;
+      if (ch === ' ' && useOrig && origName) { // fonts like TeX's have no space glyph: a word gap is just an advance
+        c = f.encode(' '); const u = c != null ? f.uni(c) : null; const tw = c != null ? f.trueWidth(c) : 0;
+        if (c == null || (u !== ' ' && u !== '\u00a0' && u !== '\t') || tw < 0.12 || tw > 0.7) { r = { kind: 'gap', w: (natSpace * size + Tc + Tw) * Th }; cache.set(ch, r); return r; }
+      }
+      if (useOrig && origName && (c = f.encode(ch)) != null) r = { kind: 'orig', code: c, w: (f.trueWidth(c) * size + Tc + (!f.twoByte && c === 32 ? Tw : 0)) * Th };
+      else {
+        if (useOrig && ch.trim()) missing.add(ch);
+        if (preferLib && uni && uni.fk.hasGlyphForCodePoint(ch.codePointAt(0))) r = { kind: 'uni', w: (uni.font.widthOfTextAtSize(ch, size) + Tc) * Th };
+        else if (std.cs.has(ch.codePointAt(0))) r = { kind: 'std', w: (std.font.widthOfTextAtSize(ch, size) + Tc) * Th };
+        else if (uni && uni.fk.hasGlyphForCodePoint(ch.codePointAt(0))) r = { kind: 'uni', w: (uni.font.widthOfTextAtSize(ch, size) + Tc) * Th };
+        else r = { kind: 'std', ch: '?', w: (std.font.widthOfTextAtSize('?', size) + Tc) * Th };
+      }
+      cache.set(ch, r); return r;
+    };
+    return ctxs[si] = { si, f, g, size, Th, Tc, Tw, origName, std, uni, info, missing, color: e.color || S.rgb, fbKey, preferLib };
+  };
+  // characters with their style
+  const per = []; for (const [s0, n, si] of runs) for (let i = 0; i < n; i++) per[s0 + i] = si;
+  const chars = []; let off = 0;
+  for (const ch of text) { const si = per[off] ?? 0; chars.push({ ch, si, i: off }); off += ch.length; }
+  for (const c of chars) c.ctx = await ctxFor(c.si);
+  const tokOf = c => c.ch === '\n' ? { nl: true, src: '\n', w: 0, ctx: c.ctx } : { ...c.ctx.info(c.ch), src: c.ch, ctx: c.ctx };
+
+  // geometry in the block's frame (text space of its first glyph)
+  const g0 = b.lines[0].glyphs[0]; const M0 = g0.m, I0 = inv(M0);
+  const loc = (x, y) => apply(I0, x, y);
+  const nameOf = g => !g.xobj && g.fontName ? g.fontName : g.font.ref ? (fontNames.get(g.font.ref.tag) || fontNames.set(g.font.ref.tag, page.node.newFontDictionary('Folio' + (g.font.cleanName.replace(/[^A-Za-z0-9]/g, '') || 'F'), g.font.ref).asString().slice(1)).get(g.font.ref.tag)) : null;
+  const gStart = g => loc(g.G.ox, g.G.oy);
+  const gEnd = g => { const wf = g.font.width(g.code); const a = g.G.advU * (wf > 0 ? g.font.trueWidth(g.code) / wf : 1); return loc(g.G.ox + g.G.dir[0] * a, g.G.oy + g.G.dir[1] * a); };
+  const lineY = li => li < b.lines.length ? gStart(b.lines[li].glyphs[0])[1] : gStart(b.lines[0].glyphs[0])[1] - li * b.lead * k;
+  const lineX = li => li < b.lines.length ? Math.min(...b.lines[li].glyphs.map(g => gStart(g)[0])) : (b.lines.length > 1 ? Math.min(...b.lines[1].glyphs.map(g => gStart(g)[0])) : b.left * k);
+  const right = Math.max(...b.lines.map(l => Math.max(...l.glyphs.map(g => gEnd(g)[0]))));
+  const align = e.align || (b.multi ? (b.justified ? 'justify' : 'left') : b.anchor === 'right' ? 'right' : 'left');
+  // re-use the document's own glyphs, at their exact positions, for text that hasn't changed
+  const exact = k === 1 && e.bold == null && e.italic == null && !e.color && b.cg && b.cg.length === b.text.length && !(e.align && e.align !== 'left');
+  const old = b.text; let a = 0; while (a < old.length && a < text.length && old[a] === text[a]) a++;
+  let z = 0; while (z < old.length - a && z < text.length - a && old[old.length - 1 - z] === text[text.length - 1 - z]) z++;
+  if (e.runs) { // a style change inside the kept part means it isn't kept
+    const oldPer = []; for (const [s0, n, si] of b.runs) for (let i = 0; i < n; i++) oldPer[s0 + i] = si;
+    let i = 0; while (i < a && oldPer[i] === per[i]) i++; a = i;
+  }
+  let add = `\nq\n${[...M0.slice(0, 4), M0[4] + (e.dx || 0), M0[5] + (e.dy || 0)].map(fmt).join(' ')} cm\nBT\n`;
+  if (g0.Tr && g0.Tr !== 3) add += `${g0.Tr} Tr\n`;
+  let st = { font: null, col: null, tz: null, ts: null, tc: null, tw: null };
+  const state = (fontSel, col, tz, ts, tc, tw) => {
+    if (col !== st.col) { add += col + '\n'; st.col = col; }
+    if (tz !== st.tz) { add += `${fmt(tz)} Tz\n`; st.tz = tz; }
+    if (ts !== st.ts) { add += `${fmt(ts)} Ts\n`; st.ts = ts; }
+    if (tc !== st.tc) { add += `${fmt(tc)} Tc\n`; st.tc = tc; }
+    if (tw !== st.tw) { add += `${fmt(tw)} Tw\n`; st.tw = tw; }
+    if (fontSel !== st.font) { add += fontSel + '\n'; st.font = fontSel; }
+  };
+  const replay = (g, dx = 0) => {
+    const tm = mul(g.m, I0); tm[4] += dx;
+    state(`/${nameOf(g)} ${fmt(g.size)} Tf`, g.rgb.map(fmt).join(' ') + ' rg', g.Th * 100, g.Ts, g.Tc, g.Tw);
+    add += `${tm.map(fmt).join(' ')} Tm ${hex(g.font.twoByte ? [g.code >> 8, g.code & 255] : [g.code])} Tj\n`;
+  };
+  const emitTokens = (toks, x, y, extraPerSpace = 0) => {
+    let pen = x, buf = [], cur = null, runW = 0;
+    const flush = () => {
+      if (!buf.length) return; const c = cur.ctx; const col = c.color.map(fmt).join(' ') + ' rg';
+      add += `1 0 0 1 ${fmt(pen)} ${fmt(y)} Tm `;
+      if (cur.kind === 'orig') {
+        state(`/${c.origName} ${fmt(c.size)} Tf`, col, c.Th * 100, c.g.Ts, c.Tc, c.Tw);
+        const f = c.f; const bytesOf = q => f.twoByte ? [q >> 8, q & 255] : [q]; const fix = buf.map(q => f.trueWidth(q) - f.width(q));
+        add += fix.some(q => Math.abs(q) > 1e-4) ? `[${buf.map((q, i) => hex(bytesOf(q)) + (Math.abs(fix[i]) > 1e-4 ? ` ${fmt(-fix[i] * 1000)} ` : '')).join('')}] TJ\n` : `${hex(buf.flatMap(bytesOf))} Tj\n`;
+      } else if (cur.kind === 'uni') { state(`/${c.uni.name} ${fmt(c.size)} Tf`, col, c.Th * 100, c.g.Ts, c.Tc, 0); add += `${c.uni.font.encodeText(buf.join('')).toString()} Tj\n`; }
+      else { state(`/${c.std.name} ${fmt(c.size)} Tf`, col, c.Th * 100, c.g.Ts, c.Tc, 0); add += `${c.std.font.encodeText(buf.join('')).toString()} Tj\n`; }
+      pen += runW; buf = []; runW = 0;
+    };
+    for (const t of toks) {
+      if ((t.src === ' ' && extraPerSpace) || t.kind === 'gap') { flush(); pen += t.w + (t.src === ' ' ? extraPerSpace : 0); cur = null; continue; }
+      if (!cur || t.kind !== cur.kind || t.ctx !== cur.ctx) { flush(); cur = t; }
+      buf.push(t.kind === 'orig' ? t.code : t.ch || t.src); runW += t.w;
+    }
+    flush(); return pen;
+  };
+  const width = toks => toks.reduce((s, t) => s + t.w, 0);
+  // greedy wrap of tokens; first line has `firstAvail`, the rest `availOf(n)`
+  const wrap = (toks, firstAvail, availOf) => {
+    const out = []; let line = [], lw = 0, word = [], ww = 0, avail = firstAvail;
+    const end = hard => { while (line.length && line[line.length - 1].src === ' ') { lw -= line[line.length - 1].w; line.pop(); } out.push({ toks: line, hard }); line = []; lw = 0; avail = availOf(out.length); };
+    const put = () => { if (!word.length) return; if (avail && (line.length || out.length === 0) && lw + ww > avail + 0.01 && (line.length || firstAvail < availOf(1))) { end(false); while (word.length && word[0].src === ' ') { ww -= word[0].w; word.shift(); } } line.push(...word); lw += ww; word = []; ww = 0; };
+    for (const t of toks) { if (t.nl) { put(); end(true); continue; } if (t.src === ' ') put(); word.push(t); ww += t.w; }
+    put(); out.push({ toks: line, hard: true }); return out;
+  };
+  // an edit that fits on its own line touches only that line (what a careful human editor would do)
+  let local = null;
+  if (exact && align !== 'center' && !(align === 'right' && !b.multi) && a < old.length + 1 && b.cl) {
+    let a2 = a, e2 = old.length - z; if (e2 < a2) e2 = a2;
+    while (a2 > 0 && b.cg[a2] && b.cg[a2 - 1] === b.cg[a2]) a2--;
+    while (e2 < old.length && e2 > 0 && b.cg[e2] && b.cg[e2 - 1] === b.cg[e2]) e2++;
+    const ja = b.cl[Math.min(a2, old.length - 1)];
+    const idx = []; for (let i = 0; i < old.length; i++) if (b.cl[i] === ja && b.cg[i]) idx.push(i);
+    const lo = idx[0], hi = idx[idx.length - 1];
+    const nE = text.length - (old.length - e2), seg = text.slice(a2, nE);
+    if (idx.length && a2 >= lo && a2 <= hi + 1 && (e2 === a2 ? a2 <= hi + 1 : b.cl[e2 - 1] === ja) && !seg.includes('\n')) {
+      const newToks = chars.filter(c => c.i >= a2 && c.i < nE).map(tokOf); const newW = width(newToks);
+      const last = b.cg[hi], pre = a2 > lo ? b.cg[a2 - 1] : null;
+      let pen = b.cg[a2] && a2 <= hi ? gStart(b.cg[a2])[0] : pre ? gEnd(pre)[0] : lineX(ja);
+      if (!b.cg[a2] && pre && a2 <= hi) { const nx = idx.find(i => i > a2); if (nx != null && e2 > a2 && e2 <= nx) pen = gEnd(pre)[0]; }
+      const sufIdx = idx.filter(i => i >= e2); const suf = [...new Set(sufIdx.map(i => b.cg[i]))];
+      const oldEnd = e2 > a2 && b.cg[e2 - 1] ? gEnd(b.cg[e2 - 1])[0] : suf.length && e2 > a2 ? gStart(suf[0])[0] : pen;
+      const delta = pen + newW - oldEnd; const lineEnd = gEnd(last)[0];
+      const isLast = ja === b.lines.length - 1; const em = (g0.size || 10) * k;
+      const sh = new Map(); let ok = true;
+      if (align === 'justify' && !isLast && suf.length) {
+        // keep the line flush right by taking the change out of the word gaps that follow it
+        const gapsAt = []; let n = 0; for (let i = e2; i <= hi; i++) { if (old[i] === ' ' && (i > e2 || e2 > a2)) n++; gapsAt[i] = n; }
+        if (!n) ok = Math.abs(delta) < 0.02 * em; else {
+          const per = delta / n;
+          // the narrowest word gap left must still read as a gap (TeX shrinks to about two thirds)
+          let minGap = Infinity; for (let i = e2; i <= hi; i++) if (old[i] === ' ' && !b.cg[i]) { const p = b.cg[i - 1], q = b.cg[i + 1]; if (p && q && b.cl[i + 1] === ja) minGap = Math.min(minGap, gStart(q)[0] - gEnd(p)[0]); }
+          if (!isFinite(minGap)) minGap = natSpace * em;
+          ok = minGap - per >= 0.62 * natSpace * em && minGap - per <= 2.2 * natSpace * em + 0.5 * em;
+          for (const i of sufIdx) if (!sh.has(b.cg[i])) sh.set(b.cg[i], delta - per * gapsAt[i]);
+        }
+      } else {
+        for (const g of suf) sh.set(g, delta);
+        if (b.multi && (suf.length ? lineEnd + delta : pen + newW) > right + 0.5 * em) ok = false;
+      }
+      if (ok) local = { ja, a2, e2, sh, newToks, pen };
+    }
+  }
+  if (exact && align === 'right' && !b.multi) {
+    // right-aligned (amounts, dates in a column): the unchanged end stays put, new text grows to the left
+    const keepFrom = old.length - z; const kept = []; for (let i = keepFrom; i < old.length; i++) if (b.cg[i]) kept.push(b.cg[i]);
+    const anchor = kept.length ? gStart(kept[0])[0] : gEnd(b.lines[0].glyphs[b.lines[0].glyphs.length - 1])[0];
+    const toks = chars.filter(c => c.i < text.length - z).map(tokOf);
+    emitTokens(toks, anchor - width(toks), lineY(0));
+    kept.forEach(g => replay(g));
+  } else if (local) {
+    // the change stays within one line: every other glyph keeps its exact place, the rest of that line slides
+    const { ja, a2, e2, sh, newToks, pen } = local;
+    const seen = new Set();
+    for (let i = 0; i < old.length; i++) { const g = b.cg[i]; if (!g || seen.has(g)) continue; seen.add(g); if (b.cl[i] === ja && i >= a2) { if (i >= e2) replay(g, sh.get(g) || 0); } else replay(g); }
+    emitTokens(newToks, pen, lineY(ja));
+  } else if (exact && align !== 'center') {
+    // everything before the change keeps its exact place; the rest is laid out from there
+    const j = a >= old.length ? b.lines.length - 1 : b.cl[a];
+    const keptGlyphs = []; for (let i = 0; i < a; i++) if (b.cg[i] && (b.cl[i] < j || i < a)) keptGlyphs.push(b.cg[i]);
+    keptGlyphs.forEach(g => replay(g));
+    const onJ = keptGlyphs.filter(g => b.cl[b.cg.indexOf(g)] === j);
+    let pen = onJ.length ? gEnd(onJ[onJ.length - 1])[0] : lineX(j);
+    const rest = chars.filter(c => c.i >= a).map(tokOf);
+    if (onJ.length && a > 0 && old[a - 1] === ' ' && !b.cg[a - 1]) { const sp = rest.length ? rest[0].ctx.info(' ') : chars[0].ctx.info(' '); pen += sp.w; }
+    const maxR = b.multi ? right * 1.0005 : 0;
+    const lines = wrap(rest, maxR ? maxR - pen : 0, n => maxR ? maxR - lineX(j + n) : 0);
+    lines.forEach((ln, n) => {
+      const x = n === 0 ? pen : lineX(j + n); const lw = width(ln.toks);
+      const spaces = ln.toks.filter(t => t.src === ' ').length;
+      const extra = align === 'justify' && !ln.hard && spaces ? Math.max(0, (right - x - lw) / spaces) : 0;
+      emitTokens(ln.toks, x, lineY(j + n), extra);
+    });
+  } else {
+    // new size, style or centring: the whole block is laid out again
+    const toks = chars.map(tokOf); const L = lineX(0);
+    const lines = wrap(toks, b.multi ? right - L : 0, n => b.multi ? right - lineX(n) : 0);
+    lines.forEach((ln, n) => {
+      const lw = width(ln.toks); const full = right - L; const x = lineX(n);
+      const dx = align === 'center' ? (full - lw) / 2 : align === 'right' ? full - lw : 0;
+      const spaces = ln.toks.filter(t => t.src === ' ').length;
+      const extra = align === 'justify' && !ln.hard && spaces ? Math.max(0, (right - x - lw) / spaces) : 0;
+      emitTokens(ln.toks, (align === 'center' || align === 'right' ? L : x) + dx, n < b.lines.length && k === 1 ? lineY(n) : lineY(0) - n * b.lead * k, extra);
+    });
+  }
+  add += 'ET\nQ\n';
+  for (const c of ctxs.filter(Boolean)) if (c.missing.size) report.substituted.push({ blockId: b.id, chars: [...c.missing].join(''), fallback: c.uni && (c.preferLib || [...c.missing].some(ch => !c.std.cs.has(ch.codePointAt(0)))) ? c.uni.label : c.fbKey, font: c.f.cleanName });
+  return add;
 }
 
 /**
