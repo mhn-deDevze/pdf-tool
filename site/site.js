@@ -54,4 +54,12 @@
     const g = document.querySelector('.tools .tgrid'); const more = document.querySelector('.show-all');
     if (c.dataset.cat !== 'all') { g.classList.remove('collapsed'); more.hidden = true; }
   }));
+
+  // capability switcher (Edit / Sign / Arrange / Convert)
+  const capTabs = [...document.querySelectorAll('.cap-tabs [data-cap]')];
+  const pick = btn => { capTabs.forEach(b => b.setAttribute('aria-selected', b === btn)); document.querySelectorAll('.cap').forEach(c => { const on = c.dataset.cap === btn.dataset.cap; c.classList.toggle('is-on', on); c.hidden = !on; }); };
+  capTabs.forEach((b, i) => {
+    b.addEventListener('click', () => pick(b));
+    b.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = capTabs[(i + d + capTabs.length) % capTabs.length]; n.focus(); pick(n); } });
+  });
 })();

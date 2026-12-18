@@ -120,6 +120,7 @@ function homePage() {
       <div class="hero-act">${dropzone('edit', 'Choose a PDF')}</div>
     </div>
     <div class="demo" aria-hidden="true">
+      <span class="sheet s1"></span><span class="sheet s2"></span><span class="sheet s3"></span>
       <div class="paper">
         <div class="p-head"><span class="p-mark"></span><div><b>Service Agreement</b><small>Ref. SA-2047, 12 March 2026</small></div></div>
         <p>This agreement is made between Northwind Studio and the Client named below, for design and printing services.</p>
@@ -149,46 +150,81 @@ function homePage() {
   </section>
   ${adUnit('top')}
 
-  <section class="band mist">
-    <div class="wrap split">
-      <div class="copy">
-        <h2 class="h2">Your file stays on your device.</h2>
-        <p>Most online PDF sites upload your document to their servers to work on it. ${esc(cfg.brand)} does the work inside your browser tab, so contracts, bills and ID scans are never sent to us or to anyone else.</p>
-        <ul class="checks"><li>Nothing to install and no account to create</li><li>Edits are made by code running on your device</li><li>Saved documents stay in this browser only</li></ul>
-      </div>
-      <div class="net" aria-hidden="true">
-        <div class="net-bar"><i></i><i></i><i></i><span>Network activity</span></div>
-        <div class="net-row"><span class="k">folio-editor.js</span><span class="v">Loaded from ${esc(cfg.brand)}</span></div>
-        <div class="net-row"><span class="k">contract.pdf</span><span class="v">Opened on this device</span></div>
-        <div class="net-row"><span class="k">contract-signed.pdf</span><span class="v">Saved to your Downloads</span></div>
-        <div class="net-row zero"><span class="k">Uploads</span><span class="v">None</span></div>
+  <section class="caps" id="capabilities" aria-labelledby="caps-h">
+    <h2 class="caps-h" id="caps-h">What you can do</h2>
+    <nav class="cap-nav" aria-label="What you can do">
+      <div class="cap-tabs" role="tablist"><button role="tab" aria-selected="true" aria-controls="cap-edit" data-cap="edit">Edit</button><button role="tab" aria-selected="false" aria-controls="cap-sign" data-cap="sign">Sign</button><button role="tab" aria-selected="false" aria-controls="cap-organize" data-cap="organize">Arrange</button><button role="tab" aria-selected="false" aria-controls="cap-convert" data-cap="convert">Convert</button></div>
+      <a class="cap-go" href="/app/">Open the editor</a>
+    </nav>
+    <div class="caps-stage">
+      <article class="cap is-on" data-cap="edit" id="cap-edit">
+        <p class="cap-word" aria-hidden="true">Edit</p>
+        <div class="cap-card"><h3>Change the words themselves</h3><p>Click any line and type. ${esc(cfg.brand)} removes the old letters and writes the new ones in the document's own font, size and colour. Images can be moved, swapped or cropped too.</p><a href="/edit-pdf/">Edit a PDF</a></div>
+        <div class="cap-vis vis-edit" aria-hidden="true">
+          <div class="ui-bar"><span class="on">Edit text</span><span>Add text</span><span>Image</span><span>Whiteout</span><b>Save</b></div>
+          <div class="ui-page"><i></i><i></i><p>Invoice total <span class="ui-sel">PKR 48,500</span></p><i></i><i class="s"></i><div class="ui-fonttag">Matched font: Helvetica Bold</div></div>
+        </div>
+      </article>
+      <article class="cap" data-cap="sign" id="cap-sign" hidden>
+        <p class="cap-word" aria-hidden="true">Sign</p>
+        <div class="cap-card"><h3>Sign without printing</h3><p>Draw your signature with a finger or mouse, type it, or upload a photo of it. Place it, resize it and add the date. It is saved in this browser for next time.</p><a href="/sign-pdf/">Sign a PDF</a></div>
+        <div class="cap-vis vis-sign" aria-hidden="true">
+          <div class="pad"><svg viewBox="0 0 220 70"><path d="M10 48c14-3 20-32 28-32s-6 38 3 38 14-26 23-26-3 20 6 20 11-14 20-14 3 12 11 12 14-9 26-9 20 6 37 0 22-8 52-6" fill="none" stroke="#1D3E8A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><small>Sign here</small></div>
+          <div class="seg"><span class="on">Draw</span><span>Type</span><span>Upload</span></div>
+        </div>
+      </article>
+      <article class="cap" data-cap="organize" id="cap-organize" hidden>
+        <p class="cap-word" aria-hidden="true">Arrange</p>
+        <div class="cap-card"><h3>Put pages in order</h3><p>Merge files, drag pages into place, rotate, delete or pull out the ones you need. Split one long PDF into several, or number the pages.</p><a href="/organize-pdf-pages/">Organize pages</a></div>
+        <div class="cap-vis vis-org" aria-hidden="true">
+          <div class="pg"><i></i><i></i><i></i><b>1</b></div><div class="pg"><i></i><i></i><b>2</b></div><div class="pg lift"><i></i><i></i><i></i><b>3</b></div><div class="pg"><i></i><i></i><i></i><b>4</b></div><div class="pg"><i></i><b>5</b></div><div class="pg add">+</div>
+        </div>
+      </article>
+      <article class="cap" data-cap="convert" id="cap-convert" hidden>
+        <p class="cap-word" aria-hidden="true">Convert</p>
+        <div class="cap-card"><h3>Turn it into what you need</h3><p>Save a PDF as Word, JPG, PNG or plain text, or make a PDF from images and Word files. Compress big files and shrink images to an exact size in KB.</p><a href="/pdf-to-word/">PDF to Word</a></div>
+        <div class="cap-vis vis-conv" aria-hidden="true">
+          <div class="file pdf">PDF<small>report.pdf</small></div>
+          <div class="arrows"><i></i><i></i><i></i></div>
+          <div class="outs"><div class="file doc">DOCX</div><div class="file jpg">JPG</div><div class="file png">PNG</div></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="bento" aria-label="Why people choose ${esc(cfg.brand)}">
+    <div class="wrap">
+      <h2 class="h2">Made to be trusted with your paperwork.</h2>
+      <div class="tiles">
+        <div class="tile t-blue">
+          <h3>Your file stays on your device</h3>
+          <p>Other PDF sites upload your document to their servers. Here the work happens inside your browser tab, so contracts, bills and ID scans are never sent anywhere.</p>
+          <div class="mini net"><div class="net-row"><span>contract.pdf</span><span>Opened on this device</span></div><div class="net-row"><span>contract-signed.pdf</span><span>Saved to Downloads</span></div><div class="net-row zero"><span>Uploads</span><span>None</span></div></div>
+        </div>
+        <div class="tile t-yellow">
+          <div class="mini store"><b>Everything is free</b><div class="opts"><span class="no">Sign-up</span><span class="yes">Every tool</span><span class="yes">No watermark</span></div></div>
+          <h3>Free, with nothing held back</h3>
+          <p>No account, no trial and no watermark on your pages. The site is paid for by a few ads, never by your files.</p>
+        </div>
+        <div class="tile t-green">
+          <h3>Arabic, joined the way it is written</h3>
+          <p>Right-to-left text keeps its letter shapes and order when you edit it, and new words match the fonts already in the PDF.</p>
+          <div class="mini ar" dir="rtl" lang="ar"><b>فاتورة الخدمات</b><span>المبلغ المستحق <em>٢٤٬٥٠٠</em></span></div>
+        </div>
+        <div class="tile t-coral wide">
+          <div class="txt"><h3>As good on your phone</h3><p>Open a PDF from your files, sign it with your finger and download it. Big buttons, a drawer for tools and no app to install.</p><a href="/sign-pdf/">Sign on your phone</a></div>
+          <div class="mini phone"><div class="ph-doc"><i></i><i></i><i></i><div class="ph-sig">${SIG}</div></div><div class="ph-bar"><span>Draw</span><span>Type</span><b>Done</b></div></div>
+        </div>
+        <div class="tile t-purple">
+          <h3>${count} tools in one place</h3>
+          <p>Edit, sign, merge, split, compress, convert and protect, without switching sites.</p>
+          <div class="mini stack"><span style="--c:#0E7C66">✎</span><span style="--c:#C8413B">⊕</span><span style="--c:#2F7DF6">W</span><span style="--c:#E8590C">KB</span><span style="--c:#7B3FE4">🔒</span></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap split rev">
-      <div class="copy">
-        <h2 class="h2">Arabic, joined the way it is written.</h2>
-        <p>Right-to-left text keeps its letter shapes and order when you edit it. ${esc(cfg.brand)} learns the fonts inside your PDF, so a corrected word on a bill or a certificate matches the words around it.</p>
-        <a class="more" href="/edit-pdf/">How editing works</a>
-      </div>
-      <div class="ar" aria-hidden="true"><div class="ar-paper" dir="rtl" lang="ar"><b>فاتورة الخدمات</b><span>رقم الحساب ٤٨٢٠١٧</span><span>تاريخ الإصدار ١٢ مارس ٢٠٢٦</span><span class="ar-amt">المبلغ المستحق <em>٢٤٬٥٠٠</em></span></div></div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap split">
-      <div class="copy">
-        <h2 class="h2">Sign on your phone.</h2>
-        <p>Open a PDF from your files, sign it with your finger and download it. The editor is built for touch as well as for a mouse and keyboard, so a long report on a laptop works as well as a quick form on a phone.</p>
-        <a class="more" href="/sign-pdf/">Sign a PDF</a>
-      </div>
-      <div class="phone" aria-hidden="true"><div class="ph-screen"><div class="ph-doc"><i></i><i></i><i></i><i></i><div class="ph-sig">${SIG}</div></div><div class="ph-bar"><span>Draw</span><span>Type</span><span>Upload</span><b>Done</b></div></div></div>
-    </div>
-  </section>
-
-  <section class="band mist how">
+  <section class="band how">
     <div class="wrap">
       <h2 class="h2">Three steps. No account.</h2>
       <ol class="steps3">
